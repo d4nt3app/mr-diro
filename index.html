@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Diro | Servicios Corporativos Globales</title>
+    <style>
+        :root {
+            --bg-dark: #060b19;
+            --bg-card: #0f172a;
+            --border-color: #1e293b;
+            --cyan: #22d3ee;
+            --cyan-hover: #06b6d4;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; transition: 0.25s; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: rgba(6, 11, 25, 0.92); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
+        .logo span { color: var(--cyan); }
+        .nav-links { display: flex; gap: 32px; font-size: 0.9rem; color: var(--text-muted); align-items: center; }
+        .nav-links > a:hover, .dropdown-trigger:hover { color: var(--cyan); }
+
+        .dropdown { position: relative; padding: 28px 0; cursor: pointer; }
+        .dropdown-trigger { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+        .dropdown-menu {
+            position: absolute; top: 75px; left: -16px; min-width: 230px;
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 10px; padding: 8px; box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            opacity: 0; visibility: hidden; transform: translateY(8px); transition: 0.2s ease;
+        }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu a { display: block; padding: 10px 14px; border-radius: 6px; color: var(--text-main); font-size: 0.88rem; }
+        .dropdown-menu a:hover { background: rgba(34, 211, 238, 0.12); color: var(--cyan); }
+        .dropdown-divider { height: 1px; background: var(--border-color); margin: 6px 0; }
+        .badge-lock { font-size: 0.7rem; background: rgba(34, 211, 238, 0.15); color: var(--cyan); padding: 2px 6px; border-radius: 4px; margin-left: 6px; font-weight: 700; }
+
+        .btn-primary { background: var(--cyan); color: #060b19; font-weight: 700; padding: 12px 24px; border-radius: 6px; font-size: 0.9rem; display: inline-block; }
+        .btn-primary:hover { background: var(--cyan-hover); transform: translateY(-1px); }
+        .btn-outline { border: 1px solid #475569; color: var(--text-main); font-weight: 600; padding: 12px 24px; border-radius: 6px; font-size: 0.9rem; display: inline-block; }
+        .btn-outline:hover { border-color: var(--text-main); }
+
+        .hero {
+            min-height: 92vh; display: flex; align-items: center; padding-top: 80px;
+            background: radial-gradient(circle at 80% 30%, rgba(34, 211, 238, 0.14), transparent 45%), linear-gradient(180deg, #060b19 0%, #0b132b 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .tag { color: var(--cyan); font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+        .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; line-height: 1.15; max-width: 780px; margin-bottom: 24px; }
+        .hero p { color: var(--text-muted); font-size: 1.15rem; max-width: 620px; margin-bottom: 36px; }
+        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        .stats { background: var(--bg-card); border-bottom: 1px solid var(--border-color); padding: 64px 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; text-align: center; }
+        .stat-num { font-size: 2.8rem; font-weight: 800; color: var(--cyan); }
+        .stat-label { color: var(--text-muted); font-size: 0.9rem; margin-top: 6px; }
+
+        section.block { padding: 90px 0; }
+        .section-head { margin-bottom: 48px; }
+        .section-head h2 { font-size: 2.1rem; font-weight: 700; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 32px; border-radius: 12px; transition: 0.3s; }
+        .card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+        .badge-num { width: 44px; height: 44px; background: rgba(34, 211, 238, 0.12); color: var(--cyan); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 20px; }
+        .card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+        .card-link { color: var(--cyan); font-size: 0.9rem; font-weight: 600; }
+
+        footer { background: #040711; border-top: 1px solid var(--border-color); padding: 60px 0 32px; }
+        .footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; padding-bottom: 40px; border-bottom: 1px solid var(--border-color); }
+        .footer-bottom { padding-top: 24px; color: var(--text-muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; }
+        @media (max-width: 768px) { .nav-links { gap: 16px; font-size: 0.82rem; } .hide-mobile { display: none; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="logo">MR. <span>DIRO</span></a>
+            <nav class="nav-links">
+                <a href="#nosotros" class="hide-mobile">Nosotros</a>
+                <div class="dropdown">
+                    <span class="dropdown-trigger">Servicios ▾</span>
+                    <div class="dropdown-menu">
+                        <a href="#servicios">Nuestros Servicios</a>
+                        <a href="#eventos">Eventos y Operaciones</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="revista.html">Revista Mensual <span class="badge-lock">Acceso</span></a>
+                    </div>
+                </div>
+                <a href="#eventos" class="hide-mobile">Eventos</a>
+            </nav>
+            <a href="#contacto" class="btn-primary">Contáctanos</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="tag">Soluciones de alto impacto</div>
+            <h1>Conectando ideas y experiencias con el mundo entero.</h1>
+            <p>En <strong>Mr. Diro</strong> transformamos proyectos complejos en resultados globales con precisión, tecnología y alcance internacional.</p>
+            <div class="hero-actions">
+                <a href="#servicios" class="btn-primary">Explorar Servicios</a>
+                <a href="revista.html" class="btn-outline">Ir a Revista Mensual →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="stats">
+        <div class="container stats-grid">
+            <div><div class="stat-num counter" data-target="15">+15</div><div class="stat-label">Años de experiencia</div></div>
+            <div><div class="stat-num counter" data-target="450">+450</div><div class="stat-label">Proyectos entregados</div></div>
+            <div><div class="stat-num counter" data-target="85">+85</div><div class="stat-label">Aliados globales</div></div>
+            <div><div class="stat-num counter" data-target="120">+120</div><div class="stat-label">Especialistas activos</div></div>
+        </div>
+    </section>
+
+    <section id="servicios" class="block">
+        <div class="container">
+            <div class="section-head">
+                <div class="tag">Nuestras capacidades</div>
+                <h2>Servicios diseñados para escalar</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="badge-num">01</div>
+                    <h3>Conexión Global</h3>
+                    <p>Infraestructura de enlace y operaciones en tiempo real para llevar tu marca o evento a cualquier punto del mapa.</p>
+                    <a href="#contacto" class="card-link">Descubrir más →</a>
+                </div>
+                <div class="card">
+                    <div class="badge-num">02</div>
+                    <h3>Optimización Digital</h3>
+                    <p>Automatización de flujos y soluciones tecnológicas a medida para maximizar el valor de cada operación.</p>
+                    <a href="#contacto" class="card-link">Descubrir más →</a>
+                </div>
+                <div class="card">
+                    <div class="badge-num">03</div>
+                    <h3>Control y Revista Operativa</h3>
+                    <p>Plataforma interna para inspección mensual de flotas vehiculares y equipos de radiocomunicación.</p>
+                    <a href="revista.html" class="card-link">Ingresar al sistema →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="eventos" class="block" style="background: #080e1f; border-top: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="section-head">
+                <div class="tag">Agenda corporativa</div>
+                <h2>Próximos Eventos y Operaciones</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card">

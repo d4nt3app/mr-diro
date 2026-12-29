@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Diro | Panel de Revista</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { background: #060b19; color: white; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; }
+        .barra-superior {
+            background: linear-gradient(180deg, #0b132b 0%, #060b19 100%);
+            border-bottom: 1px solid #1e293b; padding: 20px 24px; text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); margin-bottom: 28px;
+        }
+        .titulo-marca { font-size: 22px; font-weight: 800; letter-spacing: 3px; color: #fff; text-transform: uppercase; }
+        .titulo-marca span { color: #22d3ee; }
+        .subtitulo-panel { display: block; font-size: 12px; font-weight: 600; letter-spacing: 4px; color: #94a3b8; text-transform: uppercase; margin-top: 4px; }
+        .contenedor { padding: 0 20px 40px 20px; }
+        .caja { background: #0f172a; padding: 26px; border-radius: 12px; max-width: 650px; margin: 0 auto; border: 1px solid #1e293b; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        h3 { margin: 0 0 18px 0; color: #22d3ee; border-bottom: 1px solid #1e293b; padding-bottom: 10px; text-align: center; text-transform: uppercase; letter-spacing: 1px; font-size: 16px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+        .campo { margin-bottom: 12px; }
+        .campo label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 5px; font-weight: 600; }
+        .input-texto, select.principal {
+            width: 100%; padding: 10px 12px; border-radius: 6px; font-size: 15px;
+            background: #060b19; color: white; border: 1px solid #1e293b; outline: none;
+        }
+        .input-texto:focus, select.principal:focus { border-color: #22d3ee; }
+        .opcion { background: #060b19; padding: 16px; border-radius: 8px; border: 1px solid #22d3ee; margin: 12px 0 20px 0; }
+        .fila { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
+        .fila:last-child { margin-bottom: 0; }
+        .fila span { font-size: 15px; }
+        .estado { width: 130px; padding: 7px 10px; border-radius: 6px; font-size: 14px; font-weight: bold; background: #0f172a; color: #22d3ee; border: 1px solid #334155; cursor: pointer; }
+        .bloque-radio { background: #060b19; padding: 18px; border-radius: 8px; border: 1px solid #334155; margin-top: 20px; }
+        .bloque-radio h4 { margin: 0 0 14px 0; color: #22d3ee; font-size: 15px; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <header class="barra-superior">
+        <div class="titulo-marca">MR. <span>DIRO</span></div>
+        <span class="subtitulo-panel">Panel de Revista</span>
+    </header>
+
+    <div class="contenedor">
+        <div class="caja">
+            <h3>Datos de la Unidad</h3>
+
+            <div class="grid-2">
+                <div class="campo">
+                    <label for="dependencia">Unidad a la que pertenece (Comisaría):</label>
+                    <input type="text" id="dependencia" class="input-texto" placeholder="Ej: Comisaría La Esperanza">
+                </div>
+                <div class="campo" id="campo-placa">
+                    <label for="placa">Placa del vehículo:</label>
+                    <input type="text" id="placa" class="input-texto" placeholder="Ej: PL-12345">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="campo">
+                    <label for="cip">CIP:</label>
+                    <input type="number" id="cip" class="input-texto" placeholder="Ej: 31609670">
+                </div>
+                <div class="campo">
+                    <label for="unidad">Tipo de unidad:</label>
+                    <select id="unidad" class="principal" onchange="cambiarOpciones()">
+                        <option value="Camioneta">Camioneta</option>
+                        <option value="Moto">Moto</option>
+                        <option value="A pie">A pie</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="nombres">Nombres y Apellidos:</label>
+                <input type="text" id="nombres" class="input-texto" placeholder="Ej: Juan Pérez García">
+            </div>
+
+            <!-- Opciones para Camioneta -->
+            <div id="bloque-camioneta" class="opcion">
+                <div class="fila"><span>Circulina</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Sirena</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Parlante</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Neblineros</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Micrófono de sirena</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+            </div>
+
+            <!-- Opciones para Moto -->
+            <div id="bloque-moto" class="opcion" style="display: none;">
+                <div class="fila"><span>Circulina delantera</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Circulina posterior</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Micrófono de sirena</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Control</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+            </div>
+
+            <!-- Radios de Comunicación -->
+            <div class="bloque-radio">
+                <h4>Radios de Comunicación</h4>
+                <div class="grid-2">
+                    <div class="campo">
+                        <label for="tipo-radio">Tipo de radio:</label>
+                        <select id="tipo-radio" class="principal">
+                            <option value="Móvil">Móvil</option>
+                            <option value="Portátil">Portátil</option>
+                            <option value="Base">Base</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="serie-radio">Serie:</label>
+                        <input type="text" id="serie-radio" class="input-texto" placeholder="Ej: 837TUV1234">
+                    </div>
+                    <div class="campo">
+                        <label for="issi-radio">ISSI (Solo números):</label>
+                        <input type="number" id="issi-radio" class="input-texto" placeholder="Ej: 7104521">
+                    </div>
+                    <div class="campo">
+                        <label for="estado-radio">Estado:</label>
+                        <select id="estado-radio" class="principal">
+                            <option value="OPE">OPE</option>
+                            <option value="INOP">INOP</option>
+                            <option value="INTERNADO">INTERNADO</option>
+                            <option value="PERDIDO">PERDIDO</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="campo" style="margin-bottom: 0;">
+                    <label for="novedades-radio">Novedades:</label>
+                    <input type="text" id="novedades-radio" class="input-texto" placeholder="Sin novedad">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function cambiarOpciones() {
+            var seleccion = document.getElementById("unidad").value;
+            var divCamioneta = document.getElementById("bloque-camioneta");
+            var divMoto = document.getElementById("bloque-moto");
+            var campoPlaca = document.getElementById("campo-placa");
+
+            divCamioneta.style.display = "none";
+            divMoto.style.display = "none";
+
+            if (seleccion === "Camioneta") {
+                divCamioneta.style.display = "block";
+                campoPlaca.style.display = "block";
+            } else if (seleccion === "Moto") {
+                divMoto.style.display = "block";
+                campoPlaca.style.display = "block";
+            } else {
+                campoPlaca.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

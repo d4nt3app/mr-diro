@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Diro | Iniciar Sesión</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #060b19; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .card { background: #0f172a; border: 1px solid #1e293b; padding: 36px 28px; border-radius: 14px; width: 100%; max-width: 390px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+        h2 { margin-bottom: 6px; font-size: 1.5rem; text-align: center; }
+        p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 22px; text-align: center; }
+        .group { margin-bottom: 16px; position: relative; }
+        label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 6px; font-weight: 600; }
+        input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #1e293b; background: #060b19; color: white; font-size: 0.95rem; outline: none; }
+        input:focus { border-color: #22d3ee; }
+        .toggle { position: absolute; right: 12px; top: 35px; background: none; border: none; color: #22d3ee; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+        .btn { width: 100%; padding: 13px; border-radius: 8px; border: none; font-weight: 700; background: #22d3ee; color: #060b19; font-size: 0.95rem; cursor: pointer; }
+        .btn:hover { background: #06b6d4; }
+        .err { margin-top: 14px; font-size: 0.85rem; text-align: center; padding: 10px; border-radius: 8px; display: none; background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid #ef4444; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>MR. <span style="color:#22d3ee;">DIRO</span></h2>
+        <p>Ingresa tus credenciales para acceder al Panel de Revista</p>
+        <form id="form-login">
+            <div class="group">
+                <label>Correo electrónico</label>
+                <input type="email" id="email" value="simpleyo1984@gmail.com" required>
+            </div>
+            <div class="group">
+                <label>Contraseña</label>
+                <input type="password" id="pass" placeholder="Ingresa tu clave" required>
+                <button type="button" id="btn-ver" class="toggle">Mostrar</button>
+            </div>
+            <button type="submit" id="btn-entrar" class="btn">Ingresar</button>
+        </form>
+        <div id="msg-error" class="err"></div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <script>
+        var firebaseConfig = {
+            apiKey: "AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",
+            authDomain: "mr-diro.firebaseapp.com",
+            projectId: "mr-diro",
+            storageBucket: "mr-diro.firebasestorage.app",
+            messagingSenderId: "457877634977",
+            appId: "1:457877634977:web:6d142be793cb60c39e15e0"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        var auth = firebase.auth();
+
+        document.getElementById("btn-ver").onclick = function() {
+            var p = document.getElementById("pass");
+            if (p.type === "password") { p.type = "text"; this.innerText = "Ocultar"; }
+            else { p.type = "password"; this.innerText = "Mostrar"; }
+        };
+
+        document.getElementById("form-login").onsubmit = function(e) {
+            e.preventDefault();
+            var btn = document.getElementById("btn-entrar");
+            var err = document.getElementById("msg-error");
+            err.style.display = "none";
+            btn.innerText = "Verificando...";
+
+            var correo = document.getElementById("email").value.trim();
+            var clave = document.getElementById("pass").value.trim();
+
+            auth.signInWithEmailAndPassword(correo, clave)
+                .then(function() {
+                    window.location.href = "panel.html";
+                })
+                .catch(function(error) {
+                    err.innerText = "Error: " + error.message;
+                    err.style.display = "block";
+                    btn.innerText = "Ingresar";
+                });
+        };
+
+        auth.onAuthStateChanged(function(user) {
+            if (user) {
+                window.location.href = "panel.html";
+            }
+        });
+    </script>
+</body>
+</html>
