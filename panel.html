@@ -9,12 +9,23 @@
         body { background: #060b19; color: white; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; }
         .barra-superior {
             background: linear-gradient(180deg, #0b132b 0%, #060b19 100%);
-            border-bottom: 1px solid #1e293b; padding: 20px 24px; text-align: center;
+            border-bottom: 1px solid #1e293b; padding: 18px 24px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); margin-bottom: 28px;
         }
-        .titulo-marca { font-size: 22px; font-weight: 800; letter-spacing: 3px; color: #fff; text-transform: uppercase; }
+        .marca-box { text-align: left; }
+        .titulo-marca { font-size: 20px; font-weight: 800; letter-spacing: 3px; color: #fff; text-transform: uppercase; }
         .titulo-marca span { color: #22d3ee; }
-        .subtitulo-panel { display: block; font-size: 12px; font-weight: 600; letter-spacing: 4px; color: #94a3b8; text-transform: uppercase; margin-top: 4px; }
+        .subtitulo-panel { display: block; font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #94a3b8; text-transform: uppercase; margin-top: 2px; }
+        .nav-botones { display: flex; gap: 10px; }
+        .btn-nav {
+            background: #0f172a; color: #22d3ee; border: 1px solid #22d3ee;
+            padding: 8px 14px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 700; cursor: pointer;
+        }
+        .btn-nav:hover { background: rgba(34, 211, 238, 0.15); }
+        .btn-salir { border-color: #ef4444; color: #ef4444; }
+        .btn-salir:hover { background: #ef4444; color: white; }
+
         .contenedor { padding: 0 20px 40px 20px; }
         .caja { background: #0f172a; padding: 26px; border-radius: 12px; max-width: 650px; margin: 0 auto; border: 1px solid #1e293b; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
         h3 { margin: 0 0 18px 0; color: #22d3ee; border-bottom: 1px solid #1e293b; padding-bottom: 10px; text-align: center; text-transform: uppercase; letter-spacing: 1px; font-size: 16px; }
@@ -33,34 +44,52 @@
         .estado { width: 130px; padding: 7px 10px; border-radius: 6px; font-size: 14px; font-weight: bold; background: #0f172a; color: #22d3ee; border: 1px solid #334155; cursor: pointer; }
         .bloque-radio { background: #060b19; padding: 18px; border-radius: 8px; border: 1px solid #334155; margin-top: 20px; }
         .bloque-radio h4 { margin: 0 0 14px 0; color: #22d3ee; font-size: 15px; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+
+        .btn-guardar {
+            width: 100%; padding: 14px; margin-top: 22px; border-radius: 8px; border: none;
+            background: #22d3ee; color: #060b19; font-size: 16px; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: 0.2s;
+        }
+        .btn-guardar:hover { background: #06b6d4; }
+        .btn-guardar:disabled { opacity: 0.6; cursor: not-allowed; }
+        .alerta-ok {
+            display: none; margin-top: 14px; padding: 12px; border-radius: 8px; text-align: center;
+            background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #6ee7b7; font-weight: 600; font-size: 14px;
+        }
     </style>
 </head>
 <body>
 
     <header class="barra-superior">
-        <div class="titulo-marca">MR. <span>DIRO</span></div>
-        <span class="subtitulo-panel">Panel de Revista</span>
+        <div class="marca-box">
+            <div class="titulo-marca">MR. <span>DIRO</span></div>
+            <span class="subtitulo-panel">Panel de Revista</span>
+        </div>
+        <div class="nav-botones">
+            <a href="historial.html" class="btn-nav">Ver Historial en Vivo →</a>
+            <button type="button" id="btn-salir" class="btn-nav btn-salir">Salir</button>
+        </div>
     </header>
 
     <div class="contenedor">
-        <div class="caja">
+        <form id="form-revista" class="caja">
             <h3>Datos de la Unidad</h3>
 
             <div class="grid-2">
                 <div class="campo">
                     <label for="dependencia">Unidad a la que pertenece (Comisaría):</label>
-                    <input type="text" id="dependencia" class="input-texto" placeholder="Ej: Comisaría La Esperanza">
+                    <input type="text" id="dependencia" class="input-texto" placeholder="Ej: Comisaría La Esperanza" required>
                 </div>
                 <div class="campo" id="campo-placa">
                     <label for="placa">Placa del vehículo:</label>
-                    <input type="text" id="placa" class="input-texto" placeholder="Ej: PL-12345">
+                    <input type="text" id="placa" class="input-texto" placeholder="Ej: PL-12345" required>
                 </div>
             </div>
 
             <div class="grid-2">
                 <div class="campo">
                     <label for="cip">CIP:</label>
-                    <input type="number" id="cip" class="input-texto" placeholder="Ej: 31609670">
+                    <input type="number" id="cip" class="input-texto" placeholder="Ej: 31609670" required>
                 </div>
                 <div class="campo">
                     <label for="unidad">Tipo de unidad:</label>
@@ -74,24 +103,24 @@
 
             <div class="campo">
                 <label for="nombres">Nombres y Apellidos:</label>
-                <input type="text" id="nombres" class="input-texto" placeholder="Ej: Juan Pérez García">
+                <input type="text" id="nombres" class="input-texto" placeholder="Ej: Juan Pérez García" required>
             </div>
 
             <!-- Opciones para Camioneta -->
             <div id="bloque-camioneta" class="opcion">
-                <div class="fila"><span>Circulina</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-                <div class="fila"><span>Sirena</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-                <div class="fila"><span>Parlante</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-                <div class="fila"><span>Neblineros</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-                <div class="fila"><span>Micrófono de sirena</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Circulina</span><select id="c_circulina" class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Sirena</span><select id="c_sirena" class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Parlante</span><select id="c_parlante" class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Neblineros</span><select id="c_neblineros" class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Micrófono de sirena</span><select id="c_microfono" class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
             </div>
 
             <!-- Opciones para Moto -->
             <div id="bloque-moto" class="opcion" style="display: none;">
-                <div class="fila"><span>Circulina delantera</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-                <div class="fila"><span>Circulina posterior</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-                <div class="fila"><span>Micrófono de sirena</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-                <div class="fila"><span>Control</span><select class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Circulina delantera</span><select id="m_circ_del" class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Circulina posterior</span><select id="m_circ_post" class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Micrófono de sirena</span><select id="m_microfono" class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Control</span><select id="m_control" class="estado"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
             </div>
 
             <!-- Radios de Comunicación -->
@@ -108,11 +137,11 @@
                     </div>
                     <div class="campo">
                         <label for="serie-radio">Serie:</label>
-                        <input type="text" id="serie-radio" class="input-texto" placeholder="Ej: 837TUV1234">
+                        <input type="text" id="serie-radio" class="input-texto" placeholder="Ej: 837TUV1234" required>
                     </div>
                     <div class="campo">
                         <label for="issi-radio">ISSI (Solo números):</label>
-                        <input type="number" id="issi-radio" class="input-texto" placeholder="Ej: 7104521">
+                        <input type="number" id="issi-radio" class="input-texto" placeholder="Ej: 7104521" required>
                     </div>
                     <div class="campo">
                         <label for="estado-radio">Estado:</label>
@@ -122,37 +151,3 @@
                             <option value="INTERNADO">INTERNADO</option>
                             <option value="PERDIDO">PERDIDO</option>
                         </select>
-                    </div>
-                </div>
-                <div class="campo" style="margin-bottom: 0;">
-                    <label for="novedades-radio">Novedades:</label>
-                    <input type="text" id="novedades-radio" class="input-texto" placeholder="Sin novedad">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function cambiarOpciones() {
-            var seleccion = document.getElementById("unidad").value;
-            var divCamioneta = document.getElementById("bloque-camioneta");
-            var divMoto = document.getElementById("bloque-moto");
-            var campoPlaca = document.getElementById("campo-placa");
-
-            divCamioneta.style.display = "none";
-            divMoto.style.display = "none";
-
-            if (seleccion === "Camioneta") {
-                divCamioneta.style.display = "block";
-                campoPlaca.style.display = "block";
-            } else if (seleccion === "Moto") {
-                divMoto.style.display = "block";
-                campoPlaca.style.display = "block";
-            } else {
-                campoPlaca.style.display = "none";
-            }
-        }
-    </script>
-
-</body>
-</html>
