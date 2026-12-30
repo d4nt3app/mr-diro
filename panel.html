@@ -91,9 +91,9 @@ if(s==="Camioneta"){c.style.display="block";p.style.display="block";ip.required=
 else if(s==="Moto"){m.style.display="block";p.style.display="block";ip.required=true;}
 else{p.style.display="none";ip.required=false;ip.value="";}
 }
-function loadFB(f){return new Promise(function(r){var s=document.createElement("script");s.src="https://www."+"https://gstatic.com"+f;s.onload=r;document.head.appendChild(s);});}
+function loadFB(f){return new Promise(function(r){var s=document.createElement("script");s.src="https://gstatic.com"+f;s.onload=r;document.head.appendChild(s);});}
 loadFB("firebase-app.js").then(function(){return loadFB("firebase-auth.js");}).then(function(){return loadFB("firebase-firestore.js");}).then(function(){
-firebase.initializeApp({apiKey:"AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",authDomain:"mr-diro."+"firebaseapp.com",projectId:"mr-diro",storageBucket:"mr-diro.firebasestorage.app",messagingSenderId:"457877634977",appId:"1:457877634977:web:6d142be793cb60c39e15e0"});
+firebase.initializeApp({apiKey:"AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",authDomain:"https://firebaseapp.com",projectId:"mr-diro",storageBucket:"mr-diro.firebasestorage.app",messagingSenderId:"457877634977",appId:"1:457877634977:web:6d142be793cb60c39e15e0"});
 var auth=firebase.auth(),db=firebase.firestore();
 auth.onAuthStateChanged(function(u){if(!u&&location.protocol!=="file:")location.href="revista.html";});
 document.getElementById("btn-salir").onclick=function(){auth.signOut().then(function(){location.href="revista.html";});};
@@ -105,3 +105,10 @@ if(u==="Camioneta"){acc="Circulina: "+c_circulina.value+" | Sirena: "+c_sirena.v
 else if(u==="Moto"){acc="Circ. Delantera: "+m_circ_del.value+" | Circ. Posterior: "+m_circ_post.value+" | Micrófono: "+m_microfono.value+" | Control: "+m_control.value;}
 var d=new Date(),fh=d.toLocaleDateString("es-PE")+" "+d.toLocaleTimeString("es-PE",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
 db.collection("revistas_mrdiro").add({fecha_hora:fh,dependencia:dependencia.value.trim().toUpperCase(),placa:pl,cip:cip.value.trim(),unidad:u,nombres:nombres.value.trim().toUpperCase(),accesorios:acc,tipo_radio:document.getElementById("tipo-radio").value,serie_radio:document.getElementById("serie-radio").value.trim().toUpperCase(),issi_radio:document.getElementById("issi-radio").value.trim(),estado_radio:document.getElementById("estado-radio").value,novedades:document.getElementById("novedades-radio").value.trim()||"Sin novedad",ts:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){
+document.getElementById("form-revista").reset();cambiarOpciones();b.disabled=false;b.innerText="Guardar Revista";ok.style.display="block";setTimeout(function(){ok.style.display="none";},4000);
+}).catch(function(err){alert("Error: "+err.message);b.disabled=false;b.innerText="Guardar Revista";});
+};
+});
+</script>
+</body>
+</html>
