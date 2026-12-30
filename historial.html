@@ -3,160 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mr. Diro | Historial en Tiempo Real</title>
+    <title>Historial Simple - Mr. Diro</title>
     <style>
-        * { box-sizing: border-box; }
-        body { background: #060b19; color: white; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; }
-        .barra-superior {
-            background: linear-gradient(180deg, #0b132b 0%, #060b19 100%);
-            border-bottom: 1px solid #1e293b; padding: 18px 24px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); margin-bottom: 24px;
-        }
-        .titulo-marca { font-size: 20px; font-weight: 800; letter-spacing: 3px; color: #fff; text-transform: uppercase; }
-        .titulo-marca span { color: #22d3ee; }
-        .subtitulo-panel { display: block; font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #10b981; text-transform: uppercase; margin-top: 2px; }
-        .nav-botones { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn-nav {
-            background: #0f172a; color: #22d3ee; border: 1px solid #22d3ee;
-            padding: 8px 14px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 700; cursor: pointer;
-        }
-        .btn-excel { background: #10b981; color: #060b19; border: none; }
-        .btn-excel:hover { background: #059669; }
-
-        .contenedor { max-width: 1300px; margin: 0 auto; padding: 0 20px 40px 20px; }
-        .caja-tabla { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; overflow-x: auto; }
-        .fila {
-            display: grid;
-            grid-template-columns: 145px 160px 95px 95px 170px 100px 95px 105px 90px 105px 280px 150px 40px;
-            gap: 10px; padding: 12px 10px; border-bottom: 1px solid #1e293b; font-size: 13px; align-items: center; min-width: 1620px;
-        }
-        .fila-head { color: #22d3ee; font-weight: 700; font-size: 11px; text-transform: uppercase; background: #060b19; border-radius: 6px; }
-        .bdg { padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; display: inline-block; text-align: center; }
-        .b-op { background: rgba(16,185,129,0.15); color: #10b981; }
-        .b-in { background: rgba(245,158,11,0.15); color: #f59e0b; }
-        .b-it { background: rgba(59,130,246,0.15); color: #3b82f6; }
-        .b-pe { background: rgba(239,68,68,0.15); color: #ef4444; }
-        .btn-del { background: none; border: none; color: #ef4444; cursor: pointer; font-weight: bold; font-size: 15px; }
+        body { background: #060b19; color: white; font-family: 'Segoe UI', sans-serif; padding: 30px; }
+        .caja { background: #0f172a; padding: 24px; border-radius: 12px; max-width: 500px; margin: 0 auto; border: 1px solid #1e293b; }
+        h3 { color: #22d3ee; margin-top: 0; text-align: center; border-bottom: 1px solid #1e293b; padding-bottom: 10px; }
+        .item { background: #060b19; padding: 12px 16px; border-radius: 8px; border: 1px solid #334155; margin-bottom: 10px; font-weight: bold; }
+        a { color: #22d3ee; text-decoration: none; display: inline-block; margin-bottom: 16px; font-size: 14px; }
     </style>
 </head>
 <body>
 
-    <header class="barra-superior">
-        <div>
-            <div class="titulo-marca">MR. <span>DIRO</span></div>
-            <span class="subtitulo-panel">● Historial en Tiempo Real</span>
-        </div>
-        <div class="nav-botones">
-            <a href="panel.html" class="btn-nav">← Nuevo Registro</a>
-            <button type="button" id="btn-excel" class="btn-nav btn-excel">Descargar Excel (CSV)</button>
-        </div>
-    </header>
-
-    <div class="contenedor">
-        <div class="caja-tabla">
-            <div class="fila fila-head">
-                <div>Fecha y Hora</div>
-                <div>Comisaría / Unidad</div>
-                <div>Tipo</div>
-                <div>Placa</div>
-                <div>Personal (Nombres)</div>
-                <div>CIP</div>
-                <div>Radio</div>
-                <div>Serie</div>
-                <div>ISSI</div>
-                <div>Estado Radio</div>
-                <div>Equipamiento (Sirena/Circulina)</div>
-                <div>Novedades</div>
-                <div></div>
-            </div>
-            <div id="lista-envivo">
-                <div style="padding: 24px; text-align: center; color: #94a3b8;">Conectando en tiempo real con la nube...</div>
-            </div>
-        </div>
+    <div class="caja">
+        <a href="panel.html">← Volver a registrar</a>
+        <h3>Comisarías Registradas</h3>
+        <div id="lista">Cargando desde la nube...</div>
     </div>
 
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
     <script>
-        firebase.initializeApp({
-            apiKey: "AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",
-            authDomain: "mr-diro.firebaseapp.com",
-            projectId: "mr-diro",
-            storageBucket: "mr-diro.firebasestorage.app",
-            messagingSenderId: "457877634977",
-            appId: "1:457877634977:web:6d142be793cb60c39e15e0"
-        });
-
-        var auth = firebase.auth();
-        var db = firebase.firestore();
-        var datosExcel = [];
-
-        auth.onAuthStateChanged(function(user) {
-            if (!user && window.location.protocol !== "file:") {
-                window.location.href = "revista.html";
-            } else {
-                escucharEnTiempoReal();
-            }
-        });
-
-        function escucharEnTiempoReal() {
-            db.collection("revistas_mrdiro").orderBy("ts", "desc").onSnapshot(function(snap) {
-                datosExcel = [];
-                var cont = document.getElementById("lista-envivo");
-                cont.innerHTML = "";
-
-                if (snap.empty) {
-                    cont.innerHTML = '<div style="padding: 24px; text-align: center; color: #94a3b8;">Aún no hay registros subidos.</div>';
-                    return;
-                }
-
-                snap.forEach(function(doc) {
-                    var r = doc.data();
-                    datosExcel.push(r);
-                    var cls = r.estado_radio === "OPE" ? "b-op" : (r.estado_radio === "INOP" ? "b-in" : (r.estado_radio === "INTERNADO" ? "b-it" : "b-pe"));
-
-                    var div = document.createElement("div");
-                    div.className = "fila";
-                    div.innerHTML =
-                        "<div style='color:#22d3ee; font-weight:600;'>" + (r.fecha_hora || "") + "</div>" +
-                        "<div>" + (r.dependencia || "") + "</div>" +
-                        "<div><strong>" + (r.unidad || "") + "</strong></div>" +
-                        "<div>" + (r.placa || "") + "</div>" +
-                        "<div>" + (r.nombres || "") + "</div>" +
-                        "<div>" + (r.cip || "") + "</div>" +
-                        "<div>" + (r.tipo_radio || "") + "</div>" +
-                        "<div>" + (r.serie_radio || "") + "</div>" +
-                        "<div>" + (r.issi_radio || "") + "</div>" +
-                        '<div><span class="bdg ' + cls + '">' + (r.estado_radio || "") + "</span></div>" +
-                        "<div style='white-space:normal; font-size:12px;'>" + (r.accesorios || "") + "</div>" +
-                        "<div>" + (r.novedades || "") + "</div>" +
-                        '<div><button class="btn-del" onclick="borrar(\'' + doc.id + '\')" title="Eliminar">✕</button></div>';
-                    cont.appendChild(div);
-                });
+        function cargarSDK(archivo) {
+            return new Promise(function(ok) {
+                var s = document.createElement("script");
+                s.src = "https://" + "https://gstatic.com" + archivo;
+                s.onload = ok;
+                document.head.appendChild(s);
             });
         }
 
-        window.borrar = function(id) {
-            if (confirm("¿Eliminar este registro permanentemente?")) {
-                db.collection("revistas_mrdiro").doc(id).delete();
-            }
-        };
+        cargarSDK("firebase-app.js")
+            .then(function() { return cargarSDK("firebase-auth.js"); })
+            .then(function() { return cargarSDK("firebase-firestore.js"); })
+            .then(function() {
+                firebase.initializeApp({
+                    apiKey: "AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",
+                    authDomain: "mr-diro." + "firebaseapp.com",
+                    projectId: "mr-diro",
+                    storageBucket: "mr-diro.firebasestorage.app",
+                    messagingSenderId: "457877634977",
+                    appId: "1:457877634977:web:6d142be793cb60c39e15e0"
+                });
 
-        document.getElementById("btn-excel").onclick = function() {
-            if (!datosExcel.length) return alert("No hay registros para exportar.");
-            var csv = "Fecha y Hora,Comisaria,Tipo Unidad,Placa,Nombres y Apellidos,CIP,Tipo Radio,Serie,ISSI,Estado Radio,Equipamiento Sirena y Circulina,Novedades\n";
-            for (var i = 0; i < datosExcel.length; i++) {
-                var r = datosExcel[i];
-                csv += '"' + r.fecha_hora + '","' + r.dependencia + '","' + r.unidad + '","' + r.placa + '","' + r.nombres + '","' + r.cip + '","' + r.tipo_radio + '","' + r.serie_radio + '","' + r.issi_radio + '","' + r.estado_radio + '","' + r.accesorios + '","' + r.novedades + '"\n';
-            }
-            var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-            var a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = "Historial_Revista_MrDiro.csv";
-            a.click();
-        };
+                var db = firebase.firestore();
+
+                // Leer en tiempo real
+                db.collection("revistas_mrdiro").onSnapshot(function(snap) {
+                    var cont = document.getElementById("lista");
+                    cont.innerHTML = "";
+
+                    if (snap.empty) {
+                        cont.innerHTML = "<p style='color:#94a3b8; text-align:center;'>Aún no hay registros guardados.</p>";
+                        return;
+                    }
+
+                    snap.forEach(function(doc) {
+                        var datos = doc.data();
+                        var div = document.createElement("div");
+                        div.className = "item";
+                        div.textContent = datos.dependencia || "Sin nombre";
+                        cont.appendChild(div);
+                    });
+                }, function(error) {
+                    document.getElementById("lista").innerHTML = "<p style='color:#ef4444;'>Error: " + error.message + "</p>";
+                });
+            });
     </script>
+
 </body>
 </html>
