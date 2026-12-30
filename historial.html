@@ -20,52 +20,40 @@
         <div id="lista">Cargando desde la nube...</div>
     </div>
 
+    <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
     <script>
-        function cargarSDK(archivo) {
-            return new Promise(function(ok) {
-                var s = document.createElement("script");
-                s.src = "https://" + "https://gstatic.com" + archivo;
-                s.onload = ok;
-                document.head.appendChild(s);
+        firebase.initializeApp({
+            apiKey: "AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",
+            authDomain: "https://firebaseapp.com",
+            projectId: "mr-diro",
+            storageBucket: "mr-diro.firebasestorage.app",
+            messagingSenderId: "457877634977",
+            appId: "1:457877634977:web:6d142be793cb60c39e15e0"
+        });
+
+        var db = firebase.firestore();
+
+        db.collection("revistas_mrdiro").onSnapshot(function(snap) {
+            var cont = document.getElementById("lista");
+            cont.innerHTML = "";
+
+            if (snap.empty) {
+                cont.innerHTML = "<p style='color:#94a3b8; text-align:center;'>Aún no hay registros guardados.</p>";
+                return;
+            }
+
+            snap.forEach(function(doc) {
+                var datos = doc.data();
+                var div = document.createElement("div");
+                div.className = "item";
+                div.textContent = datos.dependencia || "Sin nombre";
+                cont.appendChild(div);
             });
-        }
-
-        cargarSDK("firebase-app.js")
-            .then(function() { return cargarSDK("firebase-auth.js"); })
-            .then(function() { return cargarSDK("firebase-firestore.js"); })
-            .then(function() {
-                firebase.initializeApp({
-                    apiKey: "AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",
-                    authDomain: "mr-diro." + "firebaseapp.com",
-                    projectId: "mr-diro",
-                    storageBucket: "mr-diro.firebasestorage.app",
-                    messagingSenderId: "457877634977",
-                    appId: "1:457877634977:web:6d142be793cb60c39e15e0"
-                });
-
-                var db = firebase.firestore();
-
-                // Leer en tiempo real
-                db.collection("revistas_mrdiro").onSnapshot(function(snap) {
-                    var cont = document.getElementById("lista");
-                    cont.innerHTML = "";
-
-                    if (snap.empty) {
-                        cont.innerHTML = "<p style='color:#94a3b8; text-align:center;'>Aún no hay registros guardados.</p>";
-                        return;
-                    }
-
-                    snap.forEach(function(doc) {
-                        var datos = doc.data();
-                        var div = document.createElement("div");
-                        div.className = "item";
-                        div.textContent = datos.dependencia || "Sin nombre";
-                        cont.appendChild(div);
-                    });
-                }, function(error) {
-                    document.getElementById("lista").innerHTML = "<p style='color:#ef4444;'>Error: " + error.message + "</p>";
-                });
-            });
+        }, function(error) {
+            document.getElementById("lista").innerHTML = "<p style='color:#ef4444;'>Error: " + error.message + "</p>";
+        });
     </script>
 
 </body>
