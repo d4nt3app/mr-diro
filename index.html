@@ -1,163 +1,200 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mr. Diro | Servicios Corporativos Globales</title>
-    <style>
-        :root {
-            --bg-dark: #060b19;
-            --bg-card: #0f172a;
-            --border-color: #1e293b;
-            --cyan: #22d3ee;
-            --cyan-hover: #06b6d4;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
-        a { text-decoration: none; color: inherit; transition: 0.25s; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-
-        header {
-            position: fixed; top: 0; width: 100%; z-index: 100;
-            background: rgba(6, 11, 25, 0.92); backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-        }
-        .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 80px; }
-        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
-        .logo span { color: var(--cyan); }
-        .nav-links { display: flex; gap: 32px; font-size: 0.9rem; color: var(--text-muted); align-items: center; }
-        .nav-links > a:hover, .dropdown-trigger:hover { color: var(--cyan); }
-
-        .dropdown { position: relative; padding: 28px 0; cursor: pointer; }
-        .dropdown-trigger { display: flex; align-items: center; gap: 6px; font-weight: 500; }
-        .dropdown-menu {
-            position: absolute; top: 75px; left: -16px; min-width: 230px;
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: 10px; padding: 8px; box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-            opacity: 0; visibility: hidden; transform: translateY(8px); transition: 0.2s ease;
-        }
-        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-        .dropdown-menu a { display: block; padding: 10px 14px; border-radius: 6px; color: var(--text-main); font-size: 0.88rem; }
-        .dropdown-menu a:hover { background: rgba(34, 211, 238, 0.12); color: var(--cyan); }
-        .dropdown-divider { height: 1px; background: var(--border-color); margin: 6px 0; }
-        .badge-lock { font-size: 0.7rem; background: rgba(34, 211, 238, 0.15); color: var(--cyan); padding: 2px 6px; border-radius: 4px; margin-left: 6px; font-weight: 700; }
-
-        .btn-primary { background: var(--cyan); color: #060b19; font-weight: 700; padding: 12px 24px; border-radius: 6px; font-size: 0.9rem; display: inline-block; }
-        .btn-primary:hover { background: var(--cyan-hover); transform: translateY(-1px); }
-        .btn-outline { border: 1px solid #475569; color: var(--text-main); font-weight: 600; padding: 12px 24px; border-radius: 6px; font-size: 0.9rem; display: inline-block; }
-        .btn-outline:hover { border-color: var(--text-main); }
-
-        .hero {
-            min-height: 92vh; display: flex; align-items: center; padding-top: 80px;
-            background: radial-gradient(circle at 80% 30%, rgba(34, 211, 238, 0.14), transparent 45%), linear-gradient(180deg, #060b19 0%, #0b132b 100%);
-            border-bottom: 1px solid var(--border-color);
-        }
-        .tag { color: var(--cyan); font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
-        .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; line-height: 1.15; max-width: 780px; margin-bottom: 24px; }
-        .hero p { color: var(--text-muted); font-size: 1.15rem; max-width: 620px; margin-bottom: 36px; }
-        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-
-        .stats { background: var(--bg-card); border-bottom: 1px solid var(--border-color); padding: 64px 0; }
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; text-align: center; }
-        .stat-num { font-size: 2.8rem; font-weight: 800; color: var(--cyan); }
-        .stat-label { color: var(--text-muted); font-size: 0.9rem; margin-top: 6px; }
-
-        section.block { padding: 90px 0; }
-        .section-head { margin-bottom: 48px; }
-        .section-head h2 { font-size: 2.1rem; font-weight: 700; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
-        .card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 32px; border-radius: 12px; transition: 0.3s; }
-        .card:hover { border-color: var(--cyan); transform: translateY(-4px); }
-        .badge-num { width: 44px; height: 44px; background: rgba(34, 211, 238, 0.12); color: var(--cyan); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 20px; }
-        .card h3 { font-size: 1.25rem; margin-bottom: 12px; }
-        .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
-        .card-link { color: var(--cyan); font-size: 0.9rem; font-weight: 600; }
-
-        footer { background: #040711; border-top: 1px solid var(--border-color); padding: 60px 0 32px; }
-        .footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; padding-bottom: 40px; border-bottom: 1px solid var(--border-color); }
-        .footer-bottom { padding-top: 24px; color: var(--text-muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; }
-        @media (max-width: 768px) { .nav-links { gap: 16px; font-size: 0.82rem; } .hide-mobile { display: none; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Diro | Radiocomunicación Hytera, Sirenas y Circulinas</title>
+<style>
+:root{--bg:#060b19;--card:#0f172a;--brd:#1e293b;--cy:#22d3ee;--cy2:#06b6d4;--tx:#f8fafc;--mt:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:linear-gradient(rgba(6,11,25,.42),rgba(6,11,25,.56)),url("./img/hytera-portatil.jpg") center 25% / cover no-repeat fixed;background-color:var(--bg);color:var(--tx);line-height:1.6}
+a{text-decoration:none;color:inherit;transition:.25s}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+header{position:fixed;top:0;width:100%;z-index:100;background:rgba(6,11,25,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--brd)}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;height:80px}
+.logo{font-size:1.5rem;font-weight:800;letter-spacing:-.5px}
+.logo span{color:var(--cy)}
+.nav-links{display:flex;gap:32px;font-size:.9rem;color:var(--mt);align-items:center}
+.nav-links>a:hover,.dropdown-trigger:hover{color:var(--cy)}
+.dropdown{position:relative;padding:28px 0;cursor:pointer}
+.dropdown-trigger{display:flex;align-items:center;gap:6px;font-weight:500}
+.dropdown-menu{position:absolute;top:75px;left:-16px;min-width:240px;background:var(--card);border:1px solid var(--brd);border-radius:10px;padding:8px;box-shadow:0 15px 35px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
+.dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown-menu a{display:block;padding:10px 14px;border-radius:6px;color:var(--tx);font-size:.88rem}
+.dropdown-menu a:hover{background:rgba(34,211,238,.12);color:var(--cy)}
+.dropdown-divider{height:1px;background:var(--brd);margin:6px 0}
+.badge-lock{font-size:.7rem;background:rgba(34,211,238,.15);color:var(--cy);padding:2px 6px;border-radius:4px;margin-left:6px;font-weight:700}
+.btn-primary{background:var(--cy);color:#060b19;font-weight:700;padding:12px 24px;border-radius:6px;font-size:.9rem;display:inline-block}
+.hero{min-height:90vh;display:flex;align-items:center;padding-top:80px;background:transparent;border-bottom:1px solid var(--brd)}
+.btn-outline{border:1px solid #475569;color:var(--tx);font-weight:600;padding:12px 24px;border-radius:6px;font-size:.9rem;display:inline-block}
+.btn-outline:hover{border-color:var(--tx)}
+.hero{min-height:90vh;display:flex;align-items:center;padding-top:80px;background:radial-gradient(circle at 80% 30%,rgba(34,211,238,.14),transparent 45%),linear-gradient(180deg,#060b19 0%,#0b132b 100%);border-bottom:1px solid var(--brd)}
+.tag{color:var(--cy);font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.stats{background:rgba(15,23,42,.72);border-bottom:1px solid var(--brd);padding:64px 0}
+.hero p{color:var(--mt);font-size:1.12rem;max-width:690px;margin-bottom:36px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.stats{background:var(--card);border-bottom:1px solid var(--brd);padding:64px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;text-align:center}
+.stat-num{font-size:2.6rem;font-weight:800;color:var(--cy)}
+.stat-label{color:var(--mt);font-size:.95rem;margin-top:6px}
+section.block{padding:86px 0}
+.section-head{margin-bottom:44px}
+.section-head h2{font-size:2.1rem;font-weight:700}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.card{background:var(--card);border:1px solid var(--brd);padding:32px;border-radius:12px;transition:.3s}
+.card:hover{border-color:var(--cy);transform:translateY(-4px)}
+.badge-num{width:44px;height:44px;background:rgba(34,211,238,.12);color:var(--cy);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:20px}
+.card h3{font-size:1.25rem;margin-bottom:12px}
+footer{background:rgba(4,7,17,.86);border-top:1px solid var(--brd);padding:56px 0 30px}
+.card ul{list-style:none;color:var(--mt);font-size:.9rem;margin-bottom:20px}
+.card ul li{margin-bottom:6px;padding-left:16px;position:relative}
+.card ul li::before{content:"•";color:var(--cy);position:absolute;left:0;font-weight:800}
+.card-link{color:var(--cy);font-size:.9rem;font-weight:600}
+footer{background:#040711;border-top:1px solid var(--brd);padding:56px 0 30px}
+.footer-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;padding-bottom:36px;border-bottom:1px solid var(--brd)}
+.footer-bottom{padding-top:24px;color:var(--mt);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:768px){.nav-links{gap:16px;font-size:.82rem}.hide-mobile{display:none}}
+</style>
 </head>
 <body>
-    <header>
-        <div class="container nav-inner">
-            <a href="#" class="logo">MR. <span>DIRO</span></a>
-            <nav class="nav-links">
-                <a href="#nosotros" class="hide-mobile">Nosotros</a>
-                <div class="dropdown">
-                    <span class="dropdown-trigger">Servicios ▾</span>
-                    <div class="dropdown-menu">
-                        <a href="#servicios">Nuestros Servicios</a>
-                        <a href="#eventos">Eventos y Operaciones</a>
-                        <div class="dropdown-divider"></div>
-                        <a href="revista.html">Revista Mensual <span class="badge-lock">Acceso</span></a>
-                    </div>
-                </div>
-                <a href="#eventos" class="hide-mobile">Eventos</a>
-            </nav>
-            <a href="#contacto" class="btn-primary">Contáctanos</a>
-        </div>
-    </header>
+<header>
+<div class="container nav-inner">
+<a href="index.html" class="logo">MR. <span>DIRO</span></a>
+<nav class="nav-links">
+<a href="#nosotros" class="hide-mobile">Nosotros</a>
+<div class="dropdown">
+<span class="dropdown-trigger">Servicios ▾</span>
+<div class="dropdown-menu">
+<a href="#servicios">Radios Hytera</a>
+<a href="#servicios">Sirenas y Circulinas</a>
+<div class="dropdown-divider"></div>
+<a href="revista.html">Revista Mensual <span class="badge-lock">Acceso</span></a>
+</div>
+</div>
+<a href="#especialidades" class="hide-mobile">Especialidades</a>
+</nav>
+<a href="#contacto" class="btn-primary">Contáctanos</a>
+</div>
+</header>
 
-    <section class="hero">
-        <div class="container">
-            <div class="tag">Soluciones de alto impacto</div>
-            <h1>Conectando ideas y experiencias con el mundo entero.</h1>
-            <p>En <strong>Mr. Diro</strong> transformamos proyectos complejos en resultados globales con precisión, tecnología y alcance internacional.</p>
-            <div class="hero-actions">
-                <a href="#servicios" class="btn-primary">Explorar Servicios</a>
-                <a href="revista.html" class="btn-outline">Ir a Revista Mensual →</a>
-            </div>
-        </div>
-    </section>
+<section class="hero" style="background:transparent">
+<div class="container">
+<div class="tag">Tecnología, Radiocomunicación y Equipamiento</div>
+<h1>Conectando ideas y experiencias con el mundo entero.</h1>
+<p>En <strong>Mr. Diro</strong> transformamos proyectos complejos en resultados globales con precisión, tecnología y alcance internacional. Además, realizamos <strong>mantenimiento y reparación de radios de comunicación marca Hytera</strong>, así como <strong>instalación y reparación de equipos de sirena y circulinas</strong>.</p>
+<div class="hero-actions">
+<a href="#servicios" class="btn-primary">Ver Servicios</a>
+<a href="revista.html" class="btn-outline">Ir a Revista Mensual →</a>
+</div>
+</div>
+</section>
 
-    <section id="nosotros" class="stats">
-        <div class="container stats-grid">
-            <div><div class="stat-num counter" data-target="15">+15</div><div class="stat-label">Años de experiencia</div></div>
-            <div><div class="stat-num counter" data-target="450">+450</div><div class="stat-label">Proyectos entregados</div></div>
-            <div><div class="stat-num counter" data-target="85">+85</div><div class="stat-label">Aliados globales</div></div>
-            <div><div class="stat-num counter" data-target="120">+120</div><div class="stat-label">Especialistas activos</div></div>
-        </div>
-    </section>
+<section id="nosotros" class="stats" style="background:rgba(15,23,42,.38)">
+<div class="container stats-grid">
+<div><div class="stat-num">10</div><div class="stat-label">Años de experiencia</div></div>
+<div><div class="stat-num">12</div><div class="stat-label">Proyectos entregados</div></div>
+<div><div class="stat-num">Perú</div><div class="stat-label">Especialistas activos a nivel nacional</div></div>
+</div>
+</section>
 
-    <section id="servicios" class="block">
-        <div class="container">
-            <div class="section-head">
-                <div class="tag">Nuestras capacidades</div>
-                <h2>Servicios diseñados para escalar</h2>
-            </div>
-            <div class="grid-3">
-                <div class="card">
-                    <div class="badge-num">01</div>
-                    <h3>Conexión Global</h3>
-                    <p>Infraestructura de enlace y operaciones en tiempo real para llevar tu marca o evento a cualquier punto del mapa.</p>
-                    <a href="#contacto" class="card-link">Descubrir más →</a>
-                </div>
-                <div class="card">
-                    <div class="badge-num">02</div>
-                    <h3>Optimización Digital</h3>
-                    <p>Automatización de flujos y soluciones tecnológicas a medida para maximizar el valor de cada operación.</p>
-                    <a href="#contacto" class="card-link">Descubrir más →</a>
-                </div>
-                <div class="card">
-                    <div class="badge-num">03</div>
-                    <h3>Control y Revista Operativa</h3>
-                    <p>Plataforma interna para inspección mensual de flotas vehiculares y equipos de radiocomunicación.</p>
-                    <a href="revista.html" class="card-link">Ingresar al sistema →</a>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="servicios" class="block">
+<div class="container">
+<div class="section-head">
+<div class="tag">Nuestras capacidades</div>
+<h2>Servicios técnicos y soluciones integrales</h2>
+</div>
+<div class="grid-3">
+<div class="card">
+<div class="badge-num">01</div>
+<h3>Mantenimiento e instalación de equipos de comunicación</h3>
+<p>Se realiza mantenimiento preventivo y reparación especializada de equipos de radiocomunicación marca Hytera.</p>
+<ul>
+    <li>Radios portátiles, móviles y estaciones base</li>
+    <li>Diagnóstico de fallas</li>
+    <li>Soporte técnico y programación</li>
+</ul>
+<a href="#contacto" class="card-link">Solicitar servicio →</a>
 
-    <section id="eventos" class="block" style="background: #080e1f; border-top: 1px solid var(--border-color);">
-        <div class="container">
-            <div class="section-head">
-                <div class="tag">Agenda corporativa</div>
-                <h2>Próximos Eventos y Operaciones</h2>
-            </div>
-            <div class="grid-3">
-                <div class="card">
+</div>
+<div class="card">
+<div class="badge-num">02</div>
+<h3>Sirenas y Circulinas</h3>
+<p>Instalación profesional y reparación de sistemas de señalización luminosa y acústica para unidades operativas.</p>
+<ul>
+<li>Camionetas: circulina, sirena, parlante, neblineros y micrófonos</li>
+<li>Motos: circulinas, sirenas</li>
+<li>Instalacion y Reparación de sirenas y circulinas</li>
+</ul>
+<a href="#contacto" class="card-link">Solicitar instalación →</a>
+</div>
+<div class="card">
+<div class="badge-num">03</div>
+<h3>Desarrollo de Software a Medida</h3>
+<p>Creamos plataformas web y aplicaciones prácticas para el uso cotidiano, control operativo y gestión administrativa.</p>
+<ul>
+    <li>Sistemas de control de personal y asistencia</li>
+    <li>Inventario, seguimiento de bienes y flotas vehiculares</li>
+    <li>Acceso en tiempo real desde celular o computadora</li>
+</ul>
+<a href="#contacto" class="card-link">Cotizar sistema →</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="especialidades" class="block" style="background:rgba(8,14,31,.68);border-top:1px solid var(--brd)">
+px solid var(--brd)">
+<div class="container">
+<div class="section-head">
+<div class="tag">Cómo trabajamos</div>
+<h2>Precisión técnica en cada intervención</h2>
+</div>
+<div class="grid-3">
+<div class="card">
+<div class="tag">Diagnóstico</div>
+<h3>Revisión Completa</h3>
+<p>Evaluación individual de radios Hytera, alimentación eléctrica, parlantes, micrófonos de sirena y controles.</p>
+</div>
+<div class="card">
+<div class="tag">Montaje</div>
+<h3>Instalación Ordenada</h3>
+<p>Cableado protegido y fijación segura en camionetas y motocicletas para trabajo continuo en campo.</p>
+</div>
+<div class="card">
+<div class="tag">Reparación</div>
+<h3>Recuperación de Equipos</h3>
+<p>Reparación de sirenas, circulinas delanteras y posteriores, y equipos de radiocomunicación con novedades.</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer id="contacto">
+<div class="container">
+<div class="footer-top">
+<div>
+<div class="logo">MR. <span>DIRO</span></div>
+<p style="color:var(--mt);margin-top:8px">Radios Hytera, sirenas y circulinas • La Esperanza, Trujillo, Perú.</p>
+</div>
+<a href="mailto:contacto@mrdiro.com.pe" class="btn-primary">contacto@mrdiro.com.pe</a>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Mr. Diro. Todos los derechos reservados.</span>
+<span>Radiocomunicación Hytera • Sirenas • Circulinas</span>
+</div>
+</div>
+</footer>
+
+<script>
+var h=["www","gstatic","com"].join(".");
+var b="https://"+h+"/firebasejs/8.10.1/";
+function loadS(f){return new Promise(function(ok){var s=document.createElement("script");s.src=b+f;s.onload=ok;document.head.appendChild(s);});}
+loadS("firebase-app.js").then(function(){return loadS("firebase-auth.js");}).then(function(){
+firebase.initializeApp({apiKey:"AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",authDomain:["mr-diro","firebaseapp","com"].join("."),projectId:"mr-diro"});
+firebase.auth().signOut();
+});
+</script>
+</body>
+</html>
+

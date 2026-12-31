@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Diro | Gestión de Permisos</title>
+<style>
+*{box-sizing:border-box}
+body{background:#060b19;color:#fff;font-family:'Segoe UI',system-ui,sans-serif;margin:0;padding:0}
+.top{background:linear-gradient(180deg,#0b132b 0%,#060b19 100%);border-bottom:1px solid #1e293b;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.marca{font-size:20px;font-weight:800;letter-spacing:3px;text-transform:uppercase;text-decoration:none;color:#fff}
+.marca span{color:#22d3ee}
+.btn-n{background:#0f172a;color:#22d3ee;border:1px solid #22d3ee;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 40px}
+.caja{background:#0f172a;padding:24px;border-radius:12px;border:1px solid #1e293b;margin-bottom:20px}
+h3{margin:0 0 16px;color:#22d3ee;border-bottom:1px solid #1e293b;padding-bottom:10px;text-align:center;text-transform:uppercase;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 180px 130px;gap:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.inp{width:100%;padding:10px 12px;border-radius:6px;font-size:14px;background:#060b19;color:#fff;border:1px solid #1e293b;outline:none}
+.btn-g{background:#22d3ee;color:#060b19;border:none;border-radius:6px;font-weight:800;cursor:pointer;padding:10px}
+.fila{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #1e293b;gap:10px;flex-wrap:wrap}
+.rol-tag{padding:4px 10px;border-radius:5px;font-size:12px;font-weight:700;text-transform:uppercase}
+.r-admin{background:rgba(34,211,238,.15);color:#22d3ee}
+.r-editor{background:rgba(245,158,11,.15);color:#fbbf24}
+.r-lector{background:rgba(148,163,184,.15);color:#cbd5e1}
+.btn-del{background:none;border:1px solid #ef4444;color:#ef4444;padding:4px 10px;border-radius:5px;cursor:pointer;font-size:12px}
+</style>
+</head>
+<body>
+<header class="top">
+    <a href="index.html" class="marca">MR. <span>DIRO</span></a>
+    <div style="display:flex;gap:10px">
+        <a href="panel.html" class="btn-n">← Volver al Panel</a>
+        <a href="historial.html" class="btn-n">Historial</a>
+    </div>
+</header>
+
+<div class="wrap">
+    <div class="caja">
+        <h3>Asignar Permisos de Usuario</h3>
+        <form id="form-permiso" class="grid">
+            <input type="email" id="correo-user" class="inp" placeholder="Correo creado en Firebase (ej: visor@mrdiro.com.pe)" required>
+            <select id="rol-user" class="inp">
+                <option value="lector">Solo Vista (Lector)</option>
+                <option value="editor">Registrar y Modificar</option>
+                <option value="admin">Administrador Total</option>
+            </select>
+            <button type="submit" class="btn-g">Guardar Rol</button>
+        </form>
+    </div>
+
+    <div class="caja">
+        <h3>Usuarios con Acceso</h3>
+        <div id="lista-usuarios">Cargando permisos...</div>
+    </div>
+</div>
+
+<script>
+var ADMIN_PRINCIPAL = "simpleyo1984@gmail.com";
+var host = ["www", "gstatic", "com"].join(".");
+var base = "https://" + host + "/firebasejs/8.10.1/";
+function cargar(f){return new Promise(function(ok){var s=document.createElement("script");s.src=base+f;s.onload=ok;document.head.appendChild(s);});}
+
+cargar("firebase-app.js").then(function(){return cargar("firebase-auth.js");}).then(function(){return cargar("firebase-firestore.js");}).then(function(){
+    firebase.initializeApp({
+        apiKey: "AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",
+        authDomain: ["mr-diro", "firebaseapp", "com"].join("."),
+        projectId: "mr-diro"
+    });
+    var auth = firebase.auth(), db = firebase.firestore();
+
+    auth.onAuthStateChanged(function(u){
+        if(!u){ location.href = "revista.html"; return; }
+        var correo = u.email.toLowerCase();
+        if(correo !== ADMIN_PRINCIPAL){
+            db.collection("usuarios").doc(correo).get().then(function(doc){
+                if(!doc.exists || doc.data().rol !== "admin"){ location.href = "historial.html"; }
+            });
+        }
+    });
+
+    document.getElementById("form-permiso").onsubmit = function(e){
+        e.preventDefault();
+        var c = document.getElementById("correo-user").value.trim().toLowerCase();
+        var r = document.getElementById("rol-user").value;
+        db.collection("usuarios").doc(c).set({ correo: c, rol: r }).then(function(){
+            document.getElementById("form-permiso").reset();
+        });
+    };
+
+    db.collection("usuarios").onSnapshot(function(snap){
+        var cont = document.getElementById("lista-usuarios");
+        cont.innerHTML = "<div class='fila'><div><strong>" + ADMIN_PRINCIPAL + "</strong></div><div><span class='rol-tag r-admin'>Admin Principal</span></div></div>";
+        snap.forEach(function(doc){
+            var d = doc.data();
+            if(d.correo === ADMIN_PRINCIPAL) return;
+            var cls = d.rol === "admin" ? "r-admin" : (d.rol === "editor" ? "r-editor" : "r-lector");
+            var txt = d.rol === "admin" ? "Administrador" : (d.rol === "editor" ? "Modificar y Registrar" : "Solo Vista");
+            var div = document.createElement("div");
+            div.className = "fila";
+            div.innerHTML = "<div>" + d.correo + "</div><div style='display:flex;gap:8px;align-items:center'><span class='rol-tag " + cls + "'>" + txt + "</span><button class='btn-del' onclick=\"quitarPermiso('" + d.correo + "')\">Quitar</button></div>";
+            cont.appendChild(div);
+        });
+    });
+
+    window.quitarPermiso = function(c){
+        if(confirm("¿Quitar acceso a " + c + "?")){ db.collection("usuarios").doc(c).delete(); }
+    };
+});
+</script>
+</body>
+</html>

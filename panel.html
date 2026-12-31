@@ -35,8 +35,13 @@ label{display:block;font-size:13px;color:#94a3b8;margin-bottom:5px;font-weight:6
 </head>
 <body>
 <header class="top">
-<div><div class="marca">MR. <span>DIRO</span></div><span class="sub">Panel de Revista</span></div>
-<div class="navs"><a href="historial.html" class="btn-n">Ver Historial en Vivo →</a><button type="button" id="btn-salir" class="btn-n btn-s">Salir</button></div>
+<a href="index.html" class="marca" style="text-decoration:none; color:#fff;">MR. <span>DIRO</span></a>
+
+<div class="navs">
+    <a href="usuarios.html" id="btn-usuarios" class="btn-n" style="display:none; border-color:#f59e0b; color:#fbbf24;">Permisos</a>
+    <a href="historial.html" class="btn-n">Ver Historial en Vivo →</a>
+    <button type="button" id="btn-salir" class="btn-n btn-s">Salir</button>
+</div>
 </header>
 
 <div class="wrap">
@@ -97,13 +102,66 @@ function loadFB(f){return new Promise(function(r){var s=document.createElement("
 loadFB("firebase-app.js").then(function(){return loadFB("firebase-auth.js");}).then(function(){return loadFB("firebase-firestore.js");}).then(function(){
 firebase.initializeApp({apiKey:"AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",authDomain:["mr-diro","firebaseapp","com"].join("."),projectId:"mr-diro",storageBucket:"mr-diro.firebasestorage.app",messagingSenderId:"457877634977",appId:"1:457877634977:web:6d142be793cb60c39e15e0"});
 var auth=firebase.auth(),db=firebase.firestore();
-auth.onAuthStateChanged(function(u){if(!u&&location.protocol!=="file:")location.href="revista.html";});
+auth.onAuthStateChanged(function(u){
+    if(!u && location.protocol !== "file:"){
+        location.href = "revista.html";
+        return;
+    }
+    if(u){
+        var correo = u.email.toLowerCase();
+        if(correo === "simpleyo1984@gmail.com"){
+            document.getElementById("btn-usuarios").style.display = "inline-block";
+        } else {
+            db.collection("usuarios").doc(correo).get().then(function(doc){
+                if(!doc.exists || doc.data().rol === "lector" || doc.data().rol === "pendiente"){
+                    location.href = "historial.html";
+                } else if(doc.data().rol === "admin"){
+                    document.getElementById("btn-usuarios").style.display = "inline-block";
+                }
+            });
+        }
+    }
+});
+
 document.getElementById("btn-salir").onclick=function(){auth.signOut().then(function(){location.href="revista.html";});};
-document.getElementById("form-revista").onsubmit=function(e){
-e.preventDefault();var b=document.getElementById("btn-guardar"),ok=document.getElementById("alerta-ok");
-b.disabled=true;b.innerText="Guardando...";ok.style.display="none";
-var u=document.getElementById("unidad").value,pl=(u==="Camioneta"||u==="Moto")?document.getElementById("placa").value.trim().toUpperCase():"N/A",acc="No aplica";
-if(u==="Camioneta"){acc="Circulina: "+c_circulina.value+" | Sirena: "+c_sirena.value+" | Parlante: "+c_parlante.value+" | Neblineros: "+c_neblineros.value+" | Micrófono: "+c_microfono.value;}
-else if(u==="Moto"){acc="Circ. Delantera: "+m_circ_del.value+" | Circ. Posterior: "+m_circ_post.value+" | Micrófono: "+m_microfono.value+" | Control: "+m_control.value;}
-var d=new Date(),fh=d.toLocaleDateString("es-PE")+" "+d.toLocaleTimeString("es-PE",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-db.collection("revistas_mrdiro").add({fecha_hora:fh,dependencia:dependencia.value.trim().toUpperCase(),placa:pl,cip:cip.value.trim(),unidad:u,nombres:nombres.value.trim().toUpperCase(),accesorios:acc,tipo_radio:document.getElementById("tipo-radio").value,serie_radio:document.getElementById("serie-radio").value.trim().toUpperCase(),issi_radio:document.getElementById("issi-radio").value.trim(),estado_radio:document.getElementById("estado-radio").value,novedades:document.getElementById("novedades-radio").value.trim()||"Sin novedad",ts:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){
+document.getElementById("form-revista").onsubmit = function(e) {
+    e.preventDefault();
+    var b = document.getElementById("btn-guardar"), ok = document.getElementById("alerta-ok");
+    b.disabled = true; b.innerText = "Guardando..."; ok.style.display = "none";
+    var u = document.getElementById("unidad").value;
+    var pl = (u === "Camioneta" || u === "Moto") ? document.getElementById("placa").value.trim().toUpperCase() : "N/A";
+    var acc = "No aplica";
+    if (u === "Camioneta") {
+        acc = "Circulina: " + c_circulina.value + " | Sirena: " + c_sirena.value + " | Parlante: " + c_parlante.value + " | Neblineros: " + c_neblineros.value + " | Micrófono: " + c_microfono.value;
+    } else if (u === "Moto") {
+        acc = "Circ. Delantera: " + m_circ_del.value + " | Circ. Posterior: " + m_circ_post.value + " | Micrófono: " + m_microfono.value + " | Control: " + m_control.value;
+    }
+    var d = new Date();
+    var fh = d.toLocaleDateString("es-PE") + " " + d.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit", hour12: false });
+    db.collection("revistas_mrdiro").add({
+        fecha_hora: fh,
+        dependencia: dependencia.value.trim().toUpperCase(),
+        placa: pl,
+        cip: cip.value.trim(),
+        unidad: u,
+        nombres: nombres.value.trim().toUpperCase(),
+        accesorios: acc,
+        tipo_radio: document.getElementById("tipo-radio").value,
+        serie_radio: document.getElementById("serie-radio").value.trim().toUpperCase(),
+        issi_radio: document.getElementById("issi-radio").value.trim(),
+        estado_radio: document.getElementById("estado-radio").value,
+        novedades: document.getElementById("novedades-radio").value.trim() || "Sin novedad",
+        ts: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function() {
+        document.getElementById("form-revista").reset();
+        cambiarOpciones();
+        b.disabled = false; b.innerText = "Guardar Revista";
+        ok.style.display = "block";
+        setTimeout(function() { ok.style.display = "none"; }, 4000);
+    }).catch(function(err) {
+        alert("Error: " + err.message);
+        b.disabled = false; b.innerText = "Guardar Revista";
+    });
+};
+});
+</script>
