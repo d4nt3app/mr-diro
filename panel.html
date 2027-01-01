@@ -1,167 +1,94 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mr. Diro | Panel de Revista</title>
-<style>
-*{box-sizing:border-box}
-body{background:#060b19;color:#fff;font-family:'Segoe UI',system-ui,sans-serif;margin:0;padding:0}
-.top{background:linear-gradient(180deg,#0b132b 0%,#060b19 100%);border-bottom:1px solid #1e293b;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:28px}
-.marca{font-size:20px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
-.marca span{color:#22d3ee}
-.sub{display:block;font-size:11px;font-weight:600;letter-spacing:3px;color:#94a3b8;text-transform:uppercase;margin-top:2px}
-.navs{display:flex;gap:10px}
-.btn-n{background:#0f172a;color:#22d3ee;border:1px solid #22d3ee;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:700;cursor:pointer}
-.btn-s{border-color:#ef4444;color:#ef4444}
-.wrap{padding:0 20px 40px}
-.caja{background:#0f172a;padding:26px;border-radius:12px;max-width:650px;margin:0 auto;border:1px solid #1e293b}
-h3{margin:0 0 18px;color:#22d3ee;border-bottom:1px solid #1e293b;padding-bottom:10px;text-align:center;text-transform:uppercase;font-size:16px}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.fg{margin-bottom:12px}
-label{display:block;font-size:13px;color:#94a3b8;margin-bottom:5px;font-weight:600}
-.inp{width:100%;padding:10px 12px;border-radius:6px;font-size:15px;background:#060b19;color:#fff;border:1px solid #1e293b;outline:none}
-.inp:focus{border-color:#22d3ee}
-.op{background:#060b19;padding:16px;border-radius:8px;border:1px solid #22d3ee;margin:12px 0 20px}
-.fila{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
-.fila:last-child{margin-bottom:0}
-.est{width:130px;padding:7px 10px;border-radius:6px;font-size:14px;font-weight:700;background:#0f172a;color:#22d3ee;border:1px solid #334155}
-.brad{background:#060b19;padding:18px;border-radius:8px;border:1px solid #334155;margin-top:20px}
-.brad h4{margin:0 0 14px;color:#22d3ee;font-size:15px;text-align:center;text-transform:uppercase}
-.btn-g{width:100%;padding:14px;margin-top:22px;border-radius:8px;border:none;background:#22d3ee;color:#060b19;font-size:16px;font-weight:800;text-transform:uppercase;cursor:pointer}
-.btn-g:disabled{opacity:.6}
-.ok{display:none;margin-top:14px;padding:12px;border-radius:8px;text-align:center;background:rgba(16,185,129,.15);border:1px solid #10b981;color:#6ee7b7;font-weight:600;font-size:14px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Diro | Panel de Revista</title>
+    <link rel="stylesheet" href="css/panel.css">
 </head>
 <body>
-<header class="top">
-<a href="index.html" class="marca" style="text-decoration:none; color:#fff;">MR. <span>DIRO</span></a>
+        <header class="top">
+        <div>
+            <a href="index.html" class="brand-logo">
+                <img src="img/android-chrome-192x192.png" alt="Logo Mr. Diro">
+                <span style="color:#ffffff">MR. <span style="color:#22d3ee">DIRO</span></span>
+            </a>
+            <span class="sub">Panel de Revista</span>
+        </div>
+                <div class="navs">
+            <a href="usuarios.html" id="btn-usuarios" class="nav-item admin-link" style="display:none">Permisos</a>
+            <a href="historial.html" class="nav-item">Ver Historial en Vivo</a>
+            <button type="button" id="btn-salir" class="btn-salir-pro" title="Cerrar Sesión">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </button>
+        </div>
 
-<div class="navs">
-    <a href="usuarios.html" id="btn-usuarios" class="btn-n" style="display:none; border-color:#f59e0b; color:#fbbf24;">Permisos</a>
-    <a href="historial.html" class="btn-n">Ver Historial en Vivo →</a>
-    <button type="button" id="btn-salir" class="btn-n btn-s">Salir</button>
-</div>
-</header>
+    </header>
 
-<div class="wrap">
-<form id="form-revista" class="caja">
-<h3>Datos de la Unidad</h3>
-<div class="g2">
-<div class="fg"><label>Unidad a la que pertenece (Comisaría):</label><input type="text" id="dependencia" class="inp" placeholder="Ej: Comisaría La Esperanza" required></div>
-<div class="fg" id="campo-placa"><label>Placa del vehículo:</label><input type="text" id="placa" class="inp" placeholder="Ej: PL-12345" required></div>
-</div>
-<div class="g2">
-<div class="fg"><label>CIP:</label><input type="number" id="cip" class="inp" placeholder="Ej: 31609670" required></div>
-<div class="fg"><label>Tipo de unidad:</label><select id="unidad" class="inp" onchange="cambiarOpciones()"><option value="Camioneta">Camioneta</option><option value="Moto">Moto</option><option value="A pie">A pie</option></select></div>
-</div>
-<div class="fg"><label>Nombres y Apellidos:</label><input type="text" id="nombres" class="inp" placeholder="Ej: Juan Pérez García" required></div>
 
-<div id="bloque-camioneta" class="op">
-<div class="fila"><span>Circulina</span><select id="c_circulina" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-<div class="fila"><span>Sirena</span><select id="c_sirena" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-<div class="fila"><span>Parlante</span><select id="c_parlante" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-<div class="fila"><span>Neblineros</span><select id="c_neblineros" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-<div class="fila"><span>Micrófono de sirena</span><select id="c_microfono" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-</div>
+    <div class="wrap">
+        <form id="form-revista" class="caja">
+            <h3>Datos de la Unidad</h3>
+            <div class="g2">
+                <div class="fg"><label>Unidad PNP:</label><input type="text" id="dependencia" class="inp" placeholder="Ej: Comisaría La Esperanza" required></div>
+                <div class="fg" id="campo-placa"><label>Placa del vehículo:</label><input type="text" id="placa" class="inp" placeholder="Ej: PL-12345" required></div>
+            </div>
+            <div class="g2">
+                <div class="fg"><label>CIP:</label><input type="number" id="cip" class="inp" placeholder="Ej: 31609670" required></div>
+                <div class="fg"><label>Tipo de unidad:</label><select id="unidad" class="inp" onchange="cambiarOpciones()"><option value="Camioneta">Camioneta</option><option value="Moto">Moto</option><option value="A pie">A pie</option></select></div>
+            </div>
+            <div class="g2">
+                <div class="fg"><label>Grado, Apellidos y Nombres:</label><input type="text" id="nombres" class="inp" placeholder="Ej: ST3 PNP Pérez García Juan" required></div>
+                <div class="fg"><label>Celular del efectivo (WhatsApp):</label><input type="tel" id="celular" class="inp" maxlength="9" placeholder="Ej: 987654321" required></div>
+            </div>
 
-<div id="bloque-moto" class="op" style="display:none">
-<div class="fila"><span>Circulina delantera</span><select id="m_circ_del" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-<div class="fila"><span>Circulina posterior</span><select id="m_circ_post" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-<div class="fila"><span>Micrófono de sirena</span><select id="m_microfono" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-<div class="fila"><span>Control</span><select id="m_control" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
-</div>
+            <div id="bloque-camioneta" class="op">
+                <div class="fila"><span>Circulina</span><select id="c_circulina" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Sirena</span><select id="c_sirena" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Parlante</span><select id="c_parlante" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Neblineros</span><select id="c_neblineros" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Micrófono de sirena</span><select id="c_microfono" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+            </div>
 
-<div class="brad">
-<h4>Radios de Comunicación</h4>
-<div class="g2">
-<div class="fg"><label>Tipo de radio:</label><select id="tipo-radio" class="inp"><option value="Móvil">Móvil</option><option value="Portátil">Portátil</option><option value="Base">Base</option></select></div>
-<div class="fg"><label>Serie:</label><input type="text" id="serie-radio" class="inp" placeholder="Ej: 837TUV1234" required></div>
-<div class="fg"><label>ISSI (Solo números):</label><input type="number" id="issi-radio" class="inp" placeholder="Ej: 7104521" required></div>
-<div class="fg"><label>Estado:</label><select id="estado-radio" class="inp"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="INTERNADO">INTERNADO</option><option value="PERDIDO">PERDIDO</option></select></div>
-</div>
-<div class="fg" style="margin-bottom:0"><label>Novedades:</label><input type="text" id="novedades-radio" class="inp" placeholder="Sin novedad"></div>
-</div>
+            <div id="bloque-moto" class="op" style="display:none">
+                <div class="fila"><span>Circulina delantera</span><select id="m_circ_del" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Circulina posterior</span><select id="m_circ_post" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Micrófono de sirena</span><select id="m_microfono" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+                <div class="fila"><span>Control</span><select id="m_control" class="est"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="NO ESTA">NO ESTÁ</option></select></div>
+            </div>
 
-<button type="submit" id="btn-guardar" class="btn-g">Guardar Revista</button>
-<div id="alerta-ok" class="ok">¡Registro guardado correctamente! Ya puedes verlo en el Historial.</div>
-</form>
-</div>
+            <div class="brad">
+                <h4>Radios de Comunicación</h4>
+                <div class="g2">
+                    <div class="fg"><label>Tipo de radio:</label><select id="tipo-radio" class="inp"><option value="Móvil">Móvil</option><option value="Portátil">Portátil</option><option value="Base">Base</option></select></div>
+                    <div class="fg"><label>Serie:</label><input type="text" id="serie-radio" class="inp" placeholder="Ej: 837TUV1234" required></div>
+                    <div class="fg"><label>ISSI (Solo números):</label><input type="number" id="issi-radio" class="inp" placeholder="Ej: 7104521" required></div>
+                    <div class="fg"><label>Estado:</label><select id="estado-radio" class="inp"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="INTERNADO">INTERNADO</option><option value="PERDIDO">PERDIDO</option></select></div>
+                </div>
+                <div class="fg" style="margin-bottom:0"><label>Novedades:</label><input type="text" id="novedades-radio" class="inp" placeholder="Sin novedad"></div>
+            </div>
 
-<script>
-function cambiarOpciones(){
-var s=document.getElementById("unidad").value,c=document.getElementById("bloque-camioneta"),m=document.getElementById("bloque-moto"),p=document.getElementById("campo-placa"),ip=document.getElementById("placa");
-c.style.display="none";m.style.display="none";
-if(s==="Camioneta"){c.style.display="block";p.style.display="block";ip.required=true;}
-else if(s==="Moto"){m.style.display="block";p.style.display="block";ip.required=true;}
-else{p.style.display="none";ip.required=false;ip.value="";}
-}
-var host=["www","gstatic","com"].join(".");
-var base="https://"+host+"/firebasejs/8.10.1/";
-function loadFB(f){return new Promise(function(r){var s=document.createElement("script");s.src=base+f;s.onload=r;document.head.appendChild(s);});}
-loadFB("firebase-app.js").then(function(){return loadFB("firebase-auth.js");}).then(function(){return loadFB("firebase-firestore.js");}).then(function(){
-firebase.initializeApp({apiKey:"AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",authDomain:["mr-diro","firebaseapp","com"].join("."),projectId:"mr-diro",storageBucket:"mr-diro.firebasestorage.app",messagingSenderId:"457877634977",appId:"1:457877634977:web:6d142be793cb60c39e15e0"});
-var auth=firebase.auth(),db=firebase.firestore();
-auth.onAuthStateChanged(function(u){
-    if(!u && location.protocol !== "file:"){
-        location.href = "revista.html";
-        return;
-    }
-    if(u){
-        var correo = u.email.toLowerCase();
-        if(correo === "simpleyo1984@gmail.com"){
-            document.getElementById("btn-usuarios").style.display = "inline-block";
-        } else {
-            db.collection("usuarios").doc(correo).get().then(function(doc){
-                if(!doc.exists || doc.data().rol === "lector" || doc.data().rol === "pendiente"){
-                    location.href = "historial.html";
-                } else if(doc.data().rol === "admin"){
-                    document.getElementById("btn-usuarios").style.display = "inline-block";
-                }
-            });
-        }
-    }
-});
+            <button type="submit" id="btn-guardar" class="btn-g">Guardar Revista</button>
+            <div id="alerta-ok" class="ok">¡Registro guardado correctamente!</div>
 
-document.getElementById("btn-salir").onclick=function(){auth.signOut().then(function(){location.href="revista.html";});};
-document.getElementById("form-revista").onsubmit = function(e) {
-    e.preventDefault();
-    var b = document.getElementById("btn-guardar"), ok = document.getElementById("alerta-ok");
-    b.disabled = true; b.innerText = "Guardando..."; ok.style.display = "none";
-    var u = document.getElementById("unidad").value;
-    var pl = (u === "Camioneta" || u === "Moto") ? document.getElementById("placa").value.trim().toUpperCase() : "N/A";
-    var acc = "No aplica";
-    if (u === "Camioneta") {
-        acc = "Circulina: " + c_circulina.value + " | Sirena: " + c_sirena.value + " | Parlante: " + c_parlante.value + " | Neblineros: " + c_neblineros.value + " | Micrófono: " + c_microfono.value;
-    } else if (u === "Moto") {
-        acc = "Circ. Delantera: " + m_circ_del.value + " | Circ. Posterior: " + m_circ_post.value + " | Micrófono: " + m_microfono.value + " | Control: " + m_control.value;
-    }
-    var d = new Date();
-    var fh = d.toLocaleDateString("es-PE") + " " + d.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit", hour12: false });
-    db.collection("revistas_mrdiro").add({
-        fecha_hora: fh,
-        dependencia: dependencia.value.trim().toUpperCase(),
-        placa: pl,
-        cip: cip.value.trim(),
-        unidad: u,
-        nombres: nombres.value.trim().toUpperCase(),
-        accesorios: acc,
-        tipo_radio: document.getElementById("tipo-radio").value,
-        serie_radio: document.getElementById("serie-radio").value.trim().toUpperCase(),
-        issi_radio: document.getElementById("issi-radio").value.trim(),
-        estado_radio: document.getElementById("estado-radio").value,
-        novedades: document.getElementById("novedades-radio").value.trim() || "Sin novedad",
-        ts: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(function() {
-        document.getElementById("form-revista").reset();
-        cambiarOpciones();
-        b.disabled = false; b.innerText = "Guardar Revista";
-        ok.style.display = "block";
-        setTimeout(function() { ok.style.display = "none"; }, 4000);
-    }).catch(function(err) {
-        alert("Error: " + err.message);
-        b.disabled = false; b.innerText = "Guardar Revista";
-    });
-};
-});
-</script>
+            <div id="caja-constancia" class="constancia-box">
+                <p id="estado-copia" style="color:#6ee7b7;font-weight:700;margin:0 0 12px;font-size:13.5px">✓ Constancia lista para enviar</p>
+                <canvas id="canvas-constancia" width="600" height="390" style="width:100%;max-width:460px;border-radius:8px;border:1px solid #1e293b;margin-bottom:14px"></canvas>
+                <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+                    <button type="button" id="btn-copiar-img" class="btn-act" style="background:#0f172a;color:#22d3ee;border:1px solid #22d3ee">Copiar Imagen</button>
+                    <button type="button" id="btn-descargar-img" class="btn-act" style="background:#0f172a;color:#94a3b8;border:1px solid #475569">Descargar PNG</button>
+                    <a id="btn-wsp-img" href="#" target="_blank" class="btn-act" style="background:#10b981;color:#060b19;border:none;font-weight:800">Abrir WhatsApp →</a>
+                </div>
+                <p style="color:#94a3b8;font-size:11.5px;margin:10px 0 0">Al abrir WhatsApp, presiona <strong>Pegar</strong> (Ctrl+V o teclado) para enviar la imagen sin llenar tu memoria.</p>
+            </div>
+        </form>
+    </div>
+
+    <script src="js/firebase-init.js"></script>
+    <script src="js/panel.js"></script>
+</body>
+</html>

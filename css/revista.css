@@ -1,0 +1,67 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+body {
+    background-color: #060b19;
+    background-image:
+        radial-gradient(circle at center, rgba(6, 11, 25, 0.35) 0%, rgba(6, 11, 25, 0.85) 75%),
+        url("../img/hermes-emblema.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: 560px auto;
+    color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.card {
+    background: transparent;
+    border: 1px solid rgba(34, 211, 238, 0.38);
+    padding: 34px 28px;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 0 28px rgba(34, 211, 238, 0.12);
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+    background: rgba(6, 11, 25, 0.45);
+    padding: 5px;
+    border-radius: 8px;
+    border: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    background: rgba(6, 11, 25, 0.55);
+    color: #fff;
+    font-size: .94rem;
+    outline: none;
+}
+
+h2 { margin-bottom: 6px; font-size: 1.5rem; text-align: center; }
+.brand-logo { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; justify-content: center; }
+.brand-logo img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2.5px #22d3ee, 0 0 10px rgba(34,211,238,.35); }
+p.sub { color: #94a3b8; font-size: .88rem; margin-bottom: 20px; text-align: center; }
+
+.tab-btn { padding: 9px; border: none; border-radius: 6px; background: transparent; color: #94a3b8; font-weight: 700; font-size: .85rem; cursor: pointer; transition: .2s; }
+.tab-btn.activo { background: #22d3ee; color: #060b19; }
+.group { margin-bottom: 15px; position: relative; }
+label { display: block; font-size: .83rem; color: #94a3b8; margin-bottom: 5px; font-weight: 600; }
+
+input:focus { border-color: #22d3ee; }
+.toggle { position: absolute; right: 12px; top: 33px; background: none; border: none; color: #22d3ee; cursor: pointer; font-size: .78rem; font-weight: 600; }
+.btn { width: 100%; padding: 13px; border-radius: 8px; border: none; font-weight: 800; background: #22d3ee; color: #060b19; font-size: .95rem; cursor: pointer; margin-top: 4px; }
+.btn:hover { background: #06b6d4; }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.msg { margin-top: 14px; font-size: .84rem; text-align: center; padding: 10px; border-radius: 8px; display: none; }
+.err { background: rgba(239,68,68,.15); color: #fca5a5; border: 1px solid #ef4444; }
+.ok { background: rgba(16,185,129,.15); color: #6ee7b7; border: 1px solid #10b981; }

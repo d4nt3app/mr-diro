@@ -1,240 +1,85 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Historial - Mr. Diro</title>
-<style>
-*{box-sizing:border-box}
-body{background:#060b19;color:#fff;font-family:'Segoe UI',system-ui,sans-serif;padding:0;margin:0}
-.top{background:linear-gradient(180deg,#0b132b 0%,#060b19 100%);border-bottom:1px solid #1e293b;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
-.marca{font-size:20px;font-weight:800;letter-spacing:3px;text-transform:uppercase;text-decoration:none;color:#fff}
-.marca span{color:#22d3ee}
-.sub{display:block;font-size:11px;font-weight:600;letter-spacing:3px;color:#10b981;text-transform:uppercase;margin-top:2px}
-.btn-n{background:#0f172a;color:#22d3ee;border:1px solid #22d3ee;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:700;cursor:pointer}
-.btn-s{border-color:#ef4444;color:#ef4444}
-.wrap{padding:0 20px 40px}
-.caja{background:#0f172a;padding:24px;border-radius:12px;max-width:1380px;margin:0 auto;border:1px solid #1e293b;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-h3{color:#22d3ee;margin:0 0 18px;text-align:center;border-bottom:1px solid #1e293b;padding-bottom:12px;text-transform:uppercase;letter-spacing:1px}
-.tabla-scroll{overflow-x:auto}
-.fila{display:grid;grid-template-columns:40px 130px 180px 95px 85px 210px 90px 110px 85px 95px 170px 135px;gap:10px;padding:12px;border-bottom:1px solid #1e293b;align-items:center;font-size:13px;min-width:1460px}
-.fila.solo-vista{grid-template-columns:40px 130px 180px 95px 85px 210px 90px 110px 85px 95px 1fr;min-width:1320px}
-.fila-cabecera{background:#060b19;color:#22d3ee;font-weight:700;font-size:11px;text-transform:uppercase;border-radius:6px;border-bottom:2px solid #22d3ee}
-.num{color:#94a3b8;font-weight:700}
-.fecha{color:#22d3ee;font-weight:600;font-size:12px}
-.badge-placa{background:rgba(34,211,238,.12);color:#22d3ee;padding:4px 8px;border-radius:5px;font-weight:700;font-size:11.5px;text-align:center;display:inline-block}
-.cip-txt{color:#e2e8f0;font-weight:600}
-.bdg{padding:3px 7px;border-radius:4px;font-weight:700;font-size:11px;display:inline-block;text-align:center}
-.b-op{background:rgba(16,185,129,.15);color:#10b981}
-.b-in{background:rgba(245,158,11,.15);color:#f59e0b}
-.b-it{background:rgba(59,130,246,.15);color:#3b82f6}
-.b-pe{background:rgba(239,68,68,.15);color:#ef4444}
-.acciones{display:flex;gap:6px}
-.btn-editar{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid #f59e0b;padding:5px 9px;border-radius:5px;font-size:11.5px;font-weight:700;cursor:pointer}
-.btn-editar:hover{background:#f59e0b;color:#060b19}
-.btn-eliminar{background:rgba(239,68,68,.15);color:#f87171;border:1px solid #ef4444;padding:5px 9px;border-radius:5px;font-size:11.5px;font-weight:700;cursor:pointer}
-.btn-eliminar:hover{background:#ef4444;color:#fff}
-.modal-fondo{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.78);z-index:200;justify-content:center;align-items:center;padding:16px}
-.modal-caja{background:#0f172a;border:1px solid #22d3ee;border-radius:12px;padding:24px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
-.modal-caja h4{margin:0 0 16px;color:#22d3ee;text-align:center;text-transform:uppercase}
-.grid-m{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fg{margin-bottom:12px}
-.fg label{display:block;font-size:12px;color:#94a3b8;margin-bottom:4px;font-weight:600}
-.inp{width:100%;padding:9px 11px;border-radius:6px;font-size:14px;background:#060b19;color:#fff;border:1px solid #1e293b;outline:none}
-.inp:focus{border-color:#22d3ee}
-.modal-botones{display:flex;gap:10px;margin-top:16px}
-.btn-ok{flex:1;padding:11px;border-radius:6px;border:none;background:#22d3ee;color:#060b19;font-weight:800;cursor:pointer}
-.btn-cancel{padding:11px 16px;border-radius:6px;border:1px solid #475569;background:transparent;color:#94a3b8;font-weight:600;cursor:pointer}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial - Mr. Diro</title>
+    <link rel="stylesheet" href="css/historial.css">
 </head>
 <body>
-<header class="top">
-    <div>
-        <a href="index.html" class="marca">MR. <span>DIRO</span></a>
-        <span class="sub">● Historial en Tiempo Real</span>
+    <header class="top">
+        <div>
+            <a href="index.html" class="brand-logo">
+                <img src="img/android-chrome-192x192.png" alt="Logo Mr. Diro">
+                <span style="color:#ffffff">MR. <span style="color:#22d3ee">DIRO</span></span>
+            </a>
+            <span class="sub">● Vista: <span id="etiqueta-periodo">Mes Actual</span> (<span id="total-contador">0</span> registros)</span>
+        </div>
+        <div class="navs">
+            <a href="panel.html" id="btn-nuevo" class="nav-item" style="display:none">Nuevo Registro</a>
+            <button type="button" id="btn-excel" class="nav-item excel-link">Descargar Excel</button>
+            <button type="button" id="btn-salir" class="btn-salir-pro" title="Cerrar Sesión">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </button>
+        </div>
+
+    </header>
+
+    <div class="wrap">
+        <div class="caja">
+            <div class="barra-filtros">
+                <h3>Historial de Revista</h3>
+                <div class="controles-filtro">
+                    <select id="filtro-mes" class="sel-mes"></select>
+                    <input type="text" id="input-buscar" class="buscador" placeholder="🔍 Buscar Placa, CIP o Serie en TODO el año...">
+                </div>
+            </div>
+            <div id="aviso-busqueda" class="aviso-busqueda"></div>
+            <div class="tabla-scroll">
+                <div id="cabecera-tabla" class="fila fila-cabecera">
+                    <div>N°</div><div>Fecha y Hora</div><div>Unidad PNP</div><div>Placa</div><div>CIP</div><div>Grado, Apellidos y Nombres</div><div>Tipo Radio</div><div>Serie</div><div>ISSI</div><div>Estado</div><div>Equipamiento (Sirena/Circulina)</div><div>Novedades</div><div id="col-acciones" style="text-align:center">Acc.</div>
+                </div>
+                <div id="lista"><div style="padding:20px;text-align:center;color:#94a3b8">Cargando registros...</div></div>
+            </div>
+            <div id="zona-paginacion" class="pie-paginacion"></div>
+        </div>
     </div>
-    <div style="display:flex;gap:10px">
-        <a href="panel.html" id="btn-nuevo" class="btn-n" style="display:none">← Nuevo Registro</a>
-        <button type="button" id="btn-salir" class="btn-n btn-s">Salir</button>
+
+    <div id="modal-editar" class="modal-fondo">
+        <form id="form-editar" class="modal-caja">
+            <h4>Corregir Registro</h4>
+            <input type="hidden" id="edit-id">
+            <div class="grid-m">
+                <div class="fg"><label>Unidad PNP:</label><input type="text" id="edit-dependencia" class="inp" required></div>
+                <div class="fg"><label>Placa:</label><input type="text" id="edit-placa" class="inp" required></div>
+            </div>
+            <div class="grid-m">
+                <div class="fg"><label>CIP:</label><input type="number" id="edit-cip" class="inp" required></div>
+                <div class="fg"><label>Tipo de Unidad:</label><select id="edit-unidad" class="inp"><option value="Camioneta">Camioneta</option><option value="Moto">Moto</option><option value="A pie">A pie</option></select></div>
+            </div>
+            <div class="fg"><label>Grado, Apellidos y Nombres:</label><input type="text" id="edit-nombres" class="inp" required></div>
+            <div class="grid-m">
+                <div class="fg"><label>Tipo de Radio:</label><select id="edit-tipo-radio" class="inp"><option value="Móvil">Móvil</option><option value="Portátil">Portátil</option><option value="Base">Base</option></select></div>
+                <div class="fg"><label>Serie Radio:</label><input type="text" id="edit-serie" class="inp" required></div>
+            </div>
+            <div class="grid-m">
+                <div class="fg"><label>ISSI:</label><input type="number" id="edit-issi" class="inp" required></div>
+                <div class="fg"><label>Estado Radio:</label><select id="edit-estado" class="inp"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="INTERNADO">INTERNADO</option><option value="PERDIDO">PERDIDO</option></select></div>
+            </div>
+            <div class="fg"><label>Equipamiento (Sirena / Circulina):</label><input type="text" id="edit-accesorios" class="inp"></div>
+            <div class="fg"><label>Novedades:</label><input type="text" id="edit-novedades" class="inp"></div>
+            <div class="modal-botones">
+                <button type="button" id="btn-cerrar-modal" class="btn-cancel">Cancelar</button>
+                <button type="submit" id="btn-actualizar" class="btn-ok">Guardar Cambios</button>
+            </div>
+        </form>
     </div>
-</header>
 
-<div class="wrap">
-<div class="caja">
-<h3>Historial de Revista</h3>
-<div class="tabla-scroll">
-<div id="cabecera-tabla" class="fila fila-cabecera">
-<div>N°</div><div>Fecha y Hora</div><div>Comisaría</div><div>Placa</div><div>CIP</div><div>Apellidos y Nombres</div><div>Tipo Radio</div><div>Serie</div><div>ISSI</div><div>Estado</div><div>Novedades</div><div id="col-acciones">Acciones</div>
-</div>
-<div id="lista"><div style="padding:20px;text-align:center;color:#94a3b8">Verificando permisos y cargando...</div></div>
-</div>
-</div>
-</div>
-
-<div id="modal-editar" class="modal-fondo">
-<form id="form-editar" class="modal-caja">
-<h4>Corregir Registro</h4>
-<input type="hidden" id="edit-id">
-<div class="grid-m">
-<div class="fg"><label>Comisaría / Unidad:</label><input type="text" id="edit-dependencia" class="inp" required></div>
-<div class="fg"><label>Placa:</label><input type="text" id="edit-placa" class="inp" required></div>
-</div>
-<div class="grid-m">
-<div class="fg"><label>CIP:</label><input type="number" id="edit-cip" class="inp" required></div>
-<div class="fg"><label>Tipo de Unidad:</label><select id="edit-unidad" class="inp"><option value="Camioneta">Camioneta</option><option value="Moto">Moto</option><option value="A pie">A pie</option></select></div>
-</div>
-<div class="fg"><label>Apellidos y Nombres:</label><input type="text" id="edit-nombres" class="inp" required></div>
-<div class="grid-m">
-<div class="fg"><label>Tipo de Radio:</label><select id="edit-tipo-radio" class="inp"><option value="Móvil">Móvil</option><option value="Portátil">Portátil</option><option value="Base">Base</option></select></div>
-<div class="fg"><label>Serie Radio:</label><input type="text" id="edit-serie" class="inp" required></div>
-</div>
-<div class="grid-m">
-<div class="fg"><label>ISSI:</label><input type="number" id="edit-issi" class="inp" required></div>
-<div class="fg"><label>Estado Radio:</label><select id="edit-estado" class="inp"><option value="OPE">OPE</option><option value="INOP">INOP</option><option value="INTERNADO">INTERNADO</option><option value="PERDIDO">PERDIDO</option></select></div>
-</div>
-<div class="fg"><label>Equipamiento (Sirena / Circulina):</label><input type="text" id="edit-accesorios" class="inp"></div>
-<div class="fg"><label>Novedades:</label><input type="text" id="edit-novedades" class="inp"></div>
-<div class="modal-botones">
-<button type="button" id="btn-cerrar-modal" class="btn-cancel">Cancelar</button>
-<button type="submit" id="btn-actualizar" class="btn-ok">Guardar Cambios</button>
-</div>
-</form>
-</div>
-
-<script>
-var ADMIN_PRINCIPAL = "simpleyo1984@gmail.com";
-var host = ["www", "gstatic", "com"].join(".");
-var base = "https://" + host + "/firebasejs/8.10.1/";
-var mapaRegistros = {};
-var dbRef = null;
-var puedeEditar = false;
-
-function cargarSDK(f){return new Promise(function(ok){var s=document.createElement("script");s.src=base+f;s.onload=ok;document.head.appendChild(s);});}
-function formatearHoraLimpia(t){return t?t.replace(/:\d{2}(\s*[ap]\.?\s*m\.?)?/i,"").trim():"---";}
-function claseEstado(e){return e==="OPE"?"b-op":(e==="INOP"?"b-in":(e==="INTERNADO"?"b-it":"b-pe"));}
-
-cargarSDK("firebase-app.js").then(function(){return cargarSDK("firebase-auth.js");}).then(function(){return cargarSDK("firebase-firestore.js");}).then(function(){
-    firebase.initializeApp({apiKey:"AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",authDomain:["mr-diro","firebaseapp","com"].join("."),projectId:"mr-diro"});
-    var auth = firebase.auth();
-    dbRef = firebase.firestore();
-
-    document.getElementById("btn-salir").onclick = function(){ auth.signOut().then(function(){ location.href = "revista.html"; }); };
-
-    auth.onAuthStateChanged(function(u){
-        if(!u){ location.href = "revista.html"; return; }
-        var correo = u.email.toLowerCase();
-        if(correo === ADMIN_PRINCIPAL){
-            puedeEditar = true;
-            document.getElementById("btn-nuevo").style.display = "inline-block";
-            cargarHistorial();
-        } else {
-            dbRef.collection("usuarios").doc(correo).get().then(function(doc){
-                if(!doc.exists || doc.data().rol === "pendiente"){
-                    auth.signOut().then(function(){ location.href = "revista.html"; });
-                    return;
-                }
-                var rol = doc.data().rol;
-                puedeEditar = (rol === "admin" || rol === "editor");
-                if(puedeEditar){
-                    document.getElementById("btn-nuevo").style.display = "inline-block";
-                } else {
-                    document.getElementById("cabecera-tabla").classList.add("solo-vista");
-                    document.getElementById("col-acciones").style.display = "none";
-                }
-                cargarHistorial();
-            });
-        }
-    });
-});
-
-function cargarHistorial(){
-    dbRef.collection("revistas_mrdiro").orderBy("ts","desc").onSnapshot(function(snap){
-        var cont = document.getElementById("lista"); cont.innerHTML = ""; mapaRegistros = {};
-        if(snap.empty){ cont.innerHTML = "<div style='padding:20px;text-align:center;color:#94a3b8'>Aún no hay registros guardados.</div>"; return; }
-        var c = 1;
-        snap.forEach(function(doc){
-            var d = doc.data(); mapaRegistros[doc.id] = d;
-            var div = document.createElement("div");
-                        div.className = puedeEditar ? "fila" : "fila solo-vista";
-
-            var botonesHTML = puedeEditar
-                ? "<div class='acciones'><button type='button' class='btn-editar' onclick=\"abrirModalEditar('" + doc.id + "')\">Editar</button><button type='button' class='btn-eliminar' onclick=\"eliminarRegistro('" + doc.id + "')\">Eliminar</button></div>"
-                : "";
-
-            div.innerHTML =
-                "<div class='num'>" + c + "</div>" +
-                "<div class='fecha'>" + formatearHoraLimpia(d.fecha_hora) + "</div>" +
-                "<div><strong>" + (d.dependencia || "Sin nombre") + "</strong></div>" +
-                "<div><span class='badge-placa'>" + (d.placa || "N/A") + "</span></div>" +
-                "<div class='cip-txt'>" + (d.cip || "---") + "</div>" +
-                "<div>" + (d.nombres || "---") + "</div>" +
-                "<div>" + (d.tipo_radio || "---") + "</div>" +
-                "<div>" + (d.serie_radio || "---") + "</div>" +
-                "<div>" + (d.issi_radio || "---") + "</div>" +
-                "<div><span class='bdg " + claseEstado(d.estado_radio) + "'>" + (d.estado_radio || "---") + "</span></div>" +
-                "<div>" + (d.novedades || "Sin novedad") + "</div>" +
-                botonesHTML;
-
-            cont.appendChild(div);
-            c++;
-        });
-    }, function(err){
-        document.getElementById("lista").innerHTML = "<div style='padding:20px;color:#ef4444'>Error: " + err.message + "</div>";
-    });
-}
-
-window.eliminarRegistro = function(id){
-    if(!puedeEditar) return;
-    if(confirm("¿Estás seguro de eliminar este registro permanentemente?")){
-        dbRef.collection("revistas_mrdiro").doc(id).delete().catch(function(err){ alert("Error: " + err.message); });
-    }
-};
-
-window.abrirModalEditar = function(id){
-    if(!puedeEditar) return;
-    var d = mapaRegistros[id]; if(!d) return;
-    document.getElementById("edit-id").value = id;
-    document.getElementById("edit-dependencia").value = d.dependencia || "";
-    document.getElementById("edit-placa").value = d.placa || "";
-    document.getElementById("edit-cip").value = d.cip || "";
-    document.getElementById("edit-unidad").value = d.unidad || "Camioneta";
-    document.getElementById("edit-nombres").value = d.nombres || "";
-    document.getElementById("edit-tipo-radio").value = d.tipo_radio || "Móvil";
-    document.getElementById("edit-serie").value = d.serie_radio || "";
-    document.getElementById("edit-issi").value = d.issi_radio || "";
-    document.getElementById("edit-estado").value = d.estado_radio || "OPE";
-    document.getElementById("edit-accesorios").value = d.accesorios || "";
-    document.getElementById("edit-novedades").value = d.novedades || "";
-    document.getElementById("modal-editar").style.display = "flex";
-};
-
-document.getElementById("btn-cerrar-modal").onclick = function(){ document.getElementById("modal-editar").style.display = "none"; };
-
-document.getElementById("form-editar").onsubmit = function(e){
-    e.preventDefault(); if(!puedeEditar) return;
-    var id = document.getElementById("edit-id").value, btn = document.getElementById("btn-actualizar");
-    btn.disabled = true; btn.innerText = "Guardando...";
-    dbRef.collection("revistas_mrdiro").doc(id).update({
-        dependencia: document.getElementById("edit-dependencia").value.trim().toUpperCase(),
-        placa: document.getElementById("edit-placa").value.trim().toUpperCase(),
-        cip: document.getElementById("edit-cip").value.trim(),
-        unidad: document.getElementById("edit-unidad").value,
-        nombres: document.getElementById("edit-nombres").value.trim().toUpperCase(),
-        tipo_radio: document.getElementById("edit-tipo-radio").value,
-        serie_radio: document.getElementById("edit-serie").value.trim().toUpperCase(),
-        issi_radio: document.getElementById("edit-issi").value.trim(),
-        estado_radio: document.getElementById("edit-estado").value,
-        accesorios: document.getElementById("edit-accesorios").value.trim(),
-        novedades: document.getElementById("edit-novedades").value.trim() || "Sin novedad"
-    }).then(function(){
-        document.getElementById("modal-editar").style.display = "none";
-        btn.disabled = false; btn.innerText = "Guardar Cambios";
-    }).catch(function(err){
-        alert("Error: " + err.message);
-        btn.disabled = false; btn.innerText = "Guardar Cambios";
-    });
-};
-</script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/historial.js"></script>
 </body>
 </html>
-

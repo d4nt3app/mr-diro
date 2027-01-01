@@ -1,171 +1,43 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mr. Diro | Acceso al Sistema</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:#060b19;color:#f8fafc;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
-.card{background:#0f172a;border:1px solid #1e293b;padding:34px 28px;border-radius:14px;width:100%;max-width:400px;box-shadow:0 20px 40px rgba(0,0,0,.6)}
-h2{margin-bottom:6px;font-size:1.5rem;text-align:center}
-p.sub{color:#94a3b8;font-size:.88rem;margin-bottom:20px;text-align:center}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;background:#060b19;padding:5px;border-radius:8px;border:1px solid #1e293b}
-.tab-btn{padding:9px;border:none;border-radius:6px;background:transparent;color:#94a3b8;font-weight:700;font-size:.85rem;cursor:pointer;transition:.2s}
-.tab-btn.activo{background:#22d3ee;color:#060b19}
-.group{margin-bottom:15px;position:relative}
-label{display:block;font-size:.83rem;color:#94a3b8;margin-bottom:5px;font-weight:600}
-input{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #1e293b;background:#060b19;color:#fff;font-size:.94rem;outline:none}
-input:focus{border-color:#22d3ee}
-.toggle{position:absolute;right:12px;top:33px;background:none;border:none;color:#22d3ee;cursor:pointer;font-size:.78rem;font-weight:600}
-.btn{width:100%;padding:13px;border-radius:8px;border:none;font-weight:800;background:#22d3ee;color:#060b19;font-size:.95rem;cursor:pointer;margin-top:4px}
-.btn:hover{background:#06b6d4}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.msg{margin-top:14px;font-size:.84rem;text-align:center;padding:10px;border-radius:8px;display:none}
-.err{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid #ef4444}
-.ok{background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid #10b981}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Diro | Acceso al Sistema</title>
+    <link rel="stylesheet" href="css/revista.css">
 </head>
 <body>
-<div class="card">
-    <h2><a href="index.html" style="text-decoration:none;color:#fff">MR. <span style="color:#22d3ee">DIRO</span></a></h2>
-    <p class="sub">Control de Flotas y Radiocomunicación</p>
+    <div class="card">
+        <h2>
+            <a href="index.html" class="brand-logo">
+                <img src="img/android-chrome-192x192.png" alt="Logo Mr. Diro">
+                <span style="color:#ffffff">MR. <span style="color:#22d3ee">DIRO</span></span>
+            </a>
+        </h2>
+        <p class="sub">Control de Flotas y Radiocomunicación</p>
 
-    <div class="tabs">
-        <button type="button" id="tab-login" class="tab-btn activo" onclick="mostrarVista('login')">Iniciar Sesión</button>
-        <button type="button" id="tab-reg" class="tab-btn" onclick="mostrarVista('registro')">Registrarse</button>
+        <div class="tabs">
+            <button type="button" id="tab-login" class="tab-btn activo" onclick="mostrarVista('login')">Iniciar Sesión</button>
+            <button type="button" id="tab-reg" class="tab-btn" onclick="mostrarVista('registro')">Registrarse</button>
+        </div>
+
+        <form id="form-login">
+            <div class="group"><label>Correo electrónico</label><input type="email" id="email" placeholder="Ingresa tu correo" required></div>
+            <div class="group"><label>Contraseña</label><input type="password" id="pass" placeholder="Ingresa tu clave" required><button type="button" class="toggle" onclick="verClave('pass',this)">Mostrar</button></div>
+            <button type="submit" id="btn-entrar" class="btn">Ingresar</button>
+        </form>
+
+        <form id="form-registro" style="display:none">
+            <div class="group"><label>Grado, Nombres y Apellidos</label><input type="text" id="reg-nombre" placeholder="Ej: ST3 PNP Carlos Mendoza" required></div>
+            <div class="group"><label>Correo electrónico</label><input type="email" id="reg-email" placeholder="correo@ejemplo.com" required></div>
+            <div class="group"><label>Crea una contraseña (mín. 6 caracteres)</label><input type="password" id="reg-pass" minlength="6" placeholder="Mínimo 6 caracteres" required><button type="button" class="toggle" onclick="verClave('reg-pass',this)">Mostrar</button></div>
+            <button type="submit" id="btn-registrar" class="btn">Solicitar Registro</button>
+        </form>
+
+        <div id="msg-box" class="msg"></div>
     </div>
 
-    <!-- FORMULARIO INICIAR SESIÓN -->
-    <form id="form-login">
-        <div class="group">
-            <label>Correo electrónico</label>
-            <input type="email" id="email" placeholder="Ingresa tu correo" required>
-        </div>
-        <div class="group">
-            <label>Contraseña</label>
-            <input type="password" id="pass" placeholder="Ingresa tu clave" required>
-            <button type="button" class="toggle" onclick="verClave('pass',this)">Mostrar</button>
-        </div>
-        <button type="submit" id="btn-entrar" class="btn">Ingresar</button>
-    </form>
-
-    <!-- FORMULARIO REGISTRO NUEVO USUARIO -->
-    <form id="form-registro" style="display:none">
-        <div class="group">
-            <label>Nombres y Apellidos</label>
-            <input type="text" id="reg-nombre" placeholder="Ej: Carlos Mendoza" required>
-        </div>
-        <div class="group">
-            <label>Correo electrónico</label>
-            <input type="email" id="reg-email" placeholder="correo@ejemplo.com" required>
-        </div>
-        <div class="group">
-            <label>Crea una contraseña (mín. 6 caracteres)</label>
-            <input type="password" id="reg-pass" minlength="6" placeholder="Mínimo 6 caracteres" required>
-            <button type="button" class="toggle" onclick="verClave('reg-pass',this)">Mostrar</button>
-        </div>
-        <button type="submit" id="btn-registrar" class="btn">Solicitar Registro</button>
-    </form>
-
-    <div id="msg-box" class="msg"></div>
-</div>
-
-<script>
-var ADMIN_PRINCIPAL = "simpleyo1984@gmail.com";
-var host = ["www", "gstatic", "com"].join(".");
-var base = "https://" + host + "/firebasejs/8.10.1/";
-function cargarSDK(f){return new Promise(function(ok){var s=document.createElement("script");s.src=base+f;s.onload=ok;document.head.appendChild(s);});}
-
-function verClave(id, btn){
-    var p = document.getElementById(id);
-    if(p.type === "password"){ p.type = "text"; btn.innerText = "Ocultar"; }
-    else { p.type = "password"; btn.innerText = "Mostrar"; }
-}
-
-function mostrarVista(vista){
-    document.getElementById("msg-box").style.display = "none";
-    document.getElementById("form-login").style.display = vista === "login" ? "block" : "none";
-    document.getElementById("form-registro").style.display = vista === "registro" ? "block" : "none";
-    document.getElementById("tab-login").className = vista === "login" ? "tab-btn activo" : "tab-btn";
-    document.getElementById("tab-reg").className = vista === "registro" ? "tab-btn activo" : "tab-btn";
-}
-
-function mostrarMensaje(texto, tipo){
-    var box = document.getElementById("msg-box");
-    box.className = "msg " + tipo;
-    box.innerText = texto;
-    box.style.display = "block";
-}
-
-cargarSDK("firebase-app.js").then(function(){return cargarSDK("firebase-auth.js");}).then(function(){return cargarSDK("firebase-firestore.js");}).then(function(){
-    firebase.initializeApp({
-        apiKey: "AIzaSyB90Jixoav1hya2y_djmBsJxiYc-UYo-0M",
-        authDomain: ["mr-diro", "firebaseapp", "com"].join("."),
-        projectId: "mr-diro"
-    });
-    var auth = firebase.auth(), db = firebase.firestore();
-    auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
-
-    // 1. INICIAR SESIÓN SEGÚN ROL
-    document.getElementById("form-login").onsubmit = function(e){
-        e.preventDefault();
-        var btn = document.getElementById("btn-entrar");
-        btn.disabled = true; btn.innerText = "Verificando...";
-        var correo = document.getElementById("email").value.trim().toLowerCase();
-        var clave = document.getElementById("pass").value.trim();
-
-        auth.signInWithEmailAndPassword(correo, clave).then(function(){
-            if(correo === ADMIN_PRINCIPAL){
-                window.location.href = "panel.html";
-                return;
-            }
-            return db.collection("usuarios").doc(correo).get().then(function(doc){
-                if(!doc.exists || doc.data().rol === "pendiente"){
-                    auth.signOut();
-                    mostrarMensaje("Tu cuenta aún está pendiente de aprobación por el administrador.", "err");
-                    btn.disabled = false; btn.innerText = "Ingresar";
-                } else if(doc.data().rol === "lector"){
-                    window.location.href = "historial.html";
-                } else {
-                    window.location.href = "panel.html";
-                }
-            });
-        }).catch(function(){
-            mostrarMensaje("Correo o contraseña incorrectos.", "err");
-            btn.disabled = false; btn.innerText = "Ingresar";
-        });
-    };
-
-    // 2. REGISTRAR NUEVO USUARIO COMO PENDIENTE
-    document.getElementById("form-registro").onsubmit = function(e){
-        e.preventDefault();
-        var btn = document.getElementById("btn-registrar");
-        btn.disabled = true; btn.innerText = "Creando cuenta...";
-        var nom = document.getElementById("reg-nombre").value.trim().toUpperCase();
-        var correo = document.getElementById("reg-email").value.trim().toLowerCase();
-        var clave = document.getElementById("reg-pass").value.trim();
-
-        auth.createUserWithEmailAndPassword(correo, clave).then(function(){
-            return db.collection("usuarios").doc(correo).set({
-                nombre: nom,
-                correo: correo,
-                rol: "pendiente"
-            });
-        }).then(function(){
-            return auth.signOut();
-        }).then(function(){
-            document.getElementById("form-registro").reset();
-            mostrarVista("login");
-            mostrarMensaje("¡Registro enviado! Pide al administrador que active tus permisos.", "ok");
-            btn.disabled = false; btn.innerText = "Solicitar Registro";
-        }).catch(function(err){
-            var msg = err.code === "auth/email-already-in-use" ? "Ese correo ya está registrado." : "Error al registrar: " + err.message;
-            mostrarMensaje(msg, "err");
-            btn.disabled = false; btn.innerText = "Solicitar Registro";
-        });
-    };
-});
-</script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/revista.js"></script>
 </body>
 </html>
